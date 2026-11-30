@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHBS</title>
+<meta name="description" content="KHBS 홀덤 콘텐츠 제작소">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  #sound {
+    position: fixed; right: 20px; bottom: 20px; z-index: 2;
+    padding: 10px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
+    background: rgba(0,0,0,.45); color: #fff; font: 14px/1 -apple-system, "Pretendard", sans-serif;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<video id="reel" autoplay muted loop playsinline preload="auto">
+  <source src="showreel.mp4" type="video/mp4">
+  <source src="20261122_KHBS%EC%86%8C%EA%B0%9C_%EC%87%BC%EB%A6%B4_06.mp4" type="video/mp4">
+</video>
+<button id="sound" type="button">소리 켜기</button>
+<script>
+  var v = document.getElementById('reel'), b = document.getElementById('sound');
+  b.addEventListener('click', function () {
+    v.muted = !v.muted;
+    b.textContent = v.muted ? '소리 켜기' : '소리 끄기';
+    if (!v.muted) v.play();
+  });
+</script>
+</body>
+</html>
