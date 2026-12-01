@@ -338,7 +338,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;m
   <header><span class="num">06</span><span class="lab">Contact</span></header>
   <div class="main">
     <h2 class="rv">어떤 영상이 필요하세요?</h2>
-    <p class="lead rv">골라 주시면 문의서가 옆에서 바로 만들어집니다. 메일로 보내거나 복사해 카카오톡으로 보내셔도 됩니다. 영업일 하루 안에 답을 드립니다.</p>
+    <p class="lead rv">골라 주시면 문의서가 옆에서 바로 만들어집니다. 연락처만 적고 「문의 보내기」를 누르면 KHBS로 바로 전달됩니다. 영업일 하루 안에 답을 드립니다.</p>
     <div class="builder">
       <form id="q" novalidate>
         <fieldset><legend>제작 분야 (여러 개 고를 수 있어요)</legend>
@@ -354,18 +354,20 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;m
         </div>
         <div class="two">
           <div class="field"><label for="org">회사·대회명</label><input id="org" name="org" autocomplete="organization"></div>
-          <div class="field"><label for="who">담당자 연락처</label><input id="who" name="who" autocomplete="tel" placeholder="이름, 전화 또는 메일"></div>
+          <div class="field"><label for="who">담당자 연락처 <span style="color:var(--accent)">(필수)</span></label><input id="who" name="who" autocomplete="tel" placeholder="이름, 전화 또는 메일" required aria-describedby="whohelp"><span id="whohelp" class="muted" style="font-size:13px">답장받을 전화번호나 메일을 적어 주세요.</span></div>
         </div>
+        <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="field"><label for="memo">더 알려 주실 내용</label><textarea id="memo" name="memo" placeholder="대회 규모, 테이블 수, 송출 채널, 참고 영상 링크 등"></textarea></div>
       </form>
       <aside class="sheet" aria-live="polite">
         <p class="lab">제작 문의서</p>
         <pre id="out"></pre>
         <div class="acts">
-          <a class="btn" id="mail" href="mailto:khbshelp@gmail.com">메일로 보내기</a>
+          <button class="btn" id="send" type="button">문의 보내기</button>
           <button class="btn ghost" id="copy" type="button">내용 복사</button>
         </div>
         <p class="ok" id="ok"></p>
+        <p class="addr" style="margin-top:6px">메일 앱으로 쓰시려면 <a id="mail" href="mailto:khbshelp@gmail.com">여기를 누르세요</a>.</p>
         <p class="addr">khbshelp@gmail.com<br>인천 부평구 원적로 425-1 2층 KHBS 스튜디오</p>
       </aside>
     </div>
@@ -421,6 +423,25 @@ const build=()=>{
  return t;
 };
 form.addEventListener('input',build);form.addEventListener('change',build);form.addEventListener('submit',e=>e.preventDefault());build();
+const send=document.getElementById('send');
+send.addEventListener('click',async()=>{
+ const who=document.getElementById('who');
+ if(!who.value.trim()){ok.textContent='담당자 연락처를 적어 주세요. 답장을 드릴 곳이 필요합니다.';who.focus();return}
+ if(document.getElementById('honey').value)return;
+ const kinds=[...form.querySelectorAll('input[name=kind]:checked')].map(i=>i.value);
+ const t=build();
+ send.disabled=true;send.textContent='보내는 중…';ok.textContent='';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/khbshelp@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+   _subject:'[제작 문의] '+(val('org')||kinds[0]||'KHBS 홈페이지'),_template:'table',_captcha:'false',
+   '제작 분야':kinds.join(', ')||'미정','희망 일정':val('date')||'미정','촬영·중계 일수':val('days')||'미정','장소':val('where')||'미정','예산대':val('budget')||'상담 후 결정','회사·대회명':val('org')||'-','담당자 연락처':val('who'),'추가 내용':val('memo')||'-','문의서 전문':t})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
+  ok.textContent='문의가 접수됐습니다. 영업일 하루 안에 적어 주신 연락처로 답을 드립니다.';send.textContent='보냈습니다';
+ }catch(e){
+  ok.textContent='전송이 잠시 안 됩니다. 「내용 복사」 후 khbshelp@gmail.com으로 보내 주시면 같은 날 확인합니다.';send.disabled=false;send.textContent='다시 보내기';
+ }
+});
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(build());ok.textContent='복사했습니다. 메일이나 카카오톡에 붙여 넣어 보내 주세요.'}catch(e){ok.textContent='복사가 막혀 있어요. 위 내용을 길게 눌러 직접 복사해 주세요.'}});
 
 const v=document.getElementById('reel'),snd=document.getElementById('snd');
