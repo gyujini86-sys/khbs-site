@@ -563,7 +563,7 @@ const build=()=>{
 };
 form.addEventListener('input',build);form.addEventListener('change',build);form.addEventListener('submit',e=>e.preventDefault());build();
 // 카톡 문의: 카카오톡 채널 채팅 주소(https://pf.kakao.com/_xxxx/chat) 또는 1:1 오픈채팅 주소를 넣으면 버튼이 켜진다.
-const KAKAO_URL='';
+const KAKAO_URL='https://open.kakao.com/o/s7MPKeV';
 {const ks=document.querySelectorAll('[data-kakao]'),fab=document.getElementById('kfab');
  if(KAKAO_URL){ks.forEach(a=>{a.href=KAKAO_URL;a.target='_blank';a.rel='noopener'});
   new IntersectionObserver(e=>fab.classList.toggle('off',e[0].isIntersecting)).observe(document.getElementById('contact'));
