@@ -270,6 +270,16 @@ footer .row span:last-child{text-align:right}
  .log td.k{grid-column:2}
  .spec li{grid-template-columns:minmax(0,1fr)}
 }
+
+/* downloads */
+.dl{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}
+.dlc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;padding:28px;border:1px solid var(--hair);background:rgba(244,238,226,.03)}
+.dlc .ic{width:72px;height:96px;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;background:var(--accent);color:var(--ink);font:800 15px/1 var(--en);letter-spacing:.08em}
+.dlc h3{font:800 22px/1.35 var(--kr)}
+.dlc p{margin-top:6px;color:var(--muted);font-size:15px}
+.dlc .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:720px){.dlc{grid-template-columns:auto minmax(0,1fr)}.dlc .acts{grid-column:1/-1;justify-content:flex-start}}
+.crewlink{margin-top:40px}
 </style>
 </head>
 <body class="no-js">
@@ -400,6 +410,22 @@ footer .row span:last-child{text-align:right}
       <div data-rv><h3>사행성 없는 연출</h3><p>환전, 베팅 유도, 결과 보상처럼 오해받을 표현은 처음부터 뺍니다. 플랫폼 정책과 국내 규제를 아는 팀이 만들어야 영상이 오래 살아남습니다.</p></div>
       <div data-rv><h3>한 팀이 끝까지</h3><p>기획한 PD가 현장을 지키고, 촬영한 팀이 편집합니다. 담당자가 바뀌지 않아 말이 두 번 오가지 않습니다.</p></div>
     </div>
+    <div class="crewlink" data-rv><a class="btn" href="crew/">KHBS 크루 소개 보기</a></div>
+  </div>
+</section>
+
+<section class="sec" id="download">
+  <header data-rv="line"><span class="num">06</span><span class="lab">Download</span></header>
+  <div class="main" data-rv="line">
+    <h2 data-rv="head">자료 받기</h2>
+    <p class="lead" data-rv>KHBS와 함께 작업할 때 필요한 자료를 PDF로 받아 보실 수 있습니다. 로고와 색, 서체를 쓰는 기준은 브랜드 가이드에 모두 있습니다.</p>
+    <div class="dl">
+      <div class="dlc" data-rv>
+        <div class="ic" aria-hidden="true">PDF</div>
+        <div><h3>KHBS 브랜드 가이드 1.0</h3><p>로고·색·서체·그래픽 요소·적용 예시 · 33쪽 · 1.1MB</p></div>
+        <div class="acts"><a class="btn ghost" href="files/KHBS_Brand_Guidelines_1.0.pdf" target="_blank" rel="noopener">바로 보기</a><a class="btn" href="files/KHBS_Brand_Guidelines_1.0.pdf" download>다운로드</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -414,7 +440,7 @@ footer .row span:last-child{text-align:right}
     <circle cx="182" cy="170" r="42" fill="none" stroke="var(--geoline)" stroke-width="2"/><circle cx="182" cy="170" r="29" fill="var(--geo)"/>
     <text x="182" y="180" text-anchor="middle" fill="var(--geoline)" font-family="Montserrat" font-weight="800" font-size="28">D</text>
   </svg>
-  <header data-rv="line"><span class="num">06</span><span class="lab">Contact</span></header>
+  <header data-rv="line"><span class="num">07</span><span class="lab">Contact</span></header>
   <div class="main" data-rv="line">
     <h2 data-rv="head">어떤 영상이 필요하세요?</h2>
     <p class="lead" data-rv>골라 주시면 문의서가 옆에서 바로 만들어집니다. 연락처만 적고 「문의 보내기」를 누르면 KHBS로 바로 전달됩니다. 영업일 하루 안에 답을 드립니다.</p>
