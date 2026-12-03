@@ -79,7 +79,7 @@ rvs.forEach(el=>io?io.observe(el):show(el));
 const end=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-8){rvs.forEach(el=>{if(!el.classList.contains('in')){show(el);io&&io.unobserve(el)}});removeEventListener('scroll',end)}};
 addEventListener('scroll',end,{passive:true});end();
 // 카톡 문의 버튼: 주소가 있으면 켜고, 문의 영역이 화면에 있을 때는 떠 있는 버튼을 숨긴다.
-const KAKAO_URL='https://open.kakao.com/o/s7MPKeV';
+const KAKAO_URL='https://open.kakao.com/o/sZAzVSZi';
 {const ks=document.querySelectorAll('[data-kakao]'),fab=document.getElementById('kfab'),kw=document.getElementById('kwait'),ct=document.getElementById('contact');
  if(KAKAO_URL){ks.forEach(a=>{a.href=KAKAO_URL;a.target='_blank';a.rel='noopener'});
   if(fab){if(ct&&'IntersectionObserver' in window)new IntersectionObserver(e=>fab.classList.toggle('off',e[0].isIntersecting)).observe(ct);else fab.classList.remove('off')}
