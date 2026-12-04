@@ -390,3 +390,7 @@ footer .row span:last-child{text-align:right}
 .work-feature.wide{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .work-feature.wide figure{aspect-ratio:3840/1456}
 .work-feature.wide figure img,.work-feature.wide figure.in img{object-fit:contain;scale:1;translate:none;animation:none}
+
+.frames.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.frames.five img{filter:none;height:auto}
+@media (max-width:820px){.frames.five{grid-template-columns:repeat(2,minmax(0,1fr))}.frames.five span:first-child{grid-column:1/-1}.frames.five span:first-child img{aspect-ratio:16/9}}
