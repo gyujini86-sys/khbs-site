@@ -374,3 +374,14 @@ footer .row span:last-child{text-align:right}
 .strips span{display:block;margin-top:8px;font:700 14px/1.4 var(--kr);color:var(--ink)}
 @media (max-width:560px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wcat h3{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.wc .pic img,.wc .pic::after,.strips img{transition:none}}
+
+/* studio photos */
+.sphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;margin-top:48px}
+.sphotos figure{margin:0}
+.sphotos .p{overflow:hidden;border:1px solid var(--hair);background:#141312}
+.sphotos img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .9s var(--ease)}
+.sphotos figure:hover img{transform:scale(1.03)}
+.sphotos figcaption{margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.sphotos figcaption b{display:block;margin-bottom:2px;font:800 18px/1.4 var(--kr);color:var(--ink)}
+@media (max-width:560px){.sphotos{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.sphotos img{transition:none}}
