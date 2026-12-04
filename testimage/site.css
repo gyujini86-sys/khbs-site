@@ -385,3 +385,8 @@ footer .row span:last-child{text-align:right}
 .sphotos figcaption b{display:block;margin-bottom:2px;font:800 18px/1.4 var(--kr);color:var(--ink)}
 @media (max-width:560px){.sphotos{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.sphotos img{transition:none}}
+
+/* featured work shown uncropped */
+.work-feature.wide{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.work-feature.wide figure{aspect-ratio:3840/1456}
+.work-feature.wide figure img,.work-feature.wide figure.in img{object-fit:contain;scale:1;translate:none;animation:none}
