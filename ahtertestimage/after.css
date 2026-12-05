@@ -10,7 +10,7 @@
 .intro .foot p{max-width:30em;font-size:clamp(16px,1.35vw,20px);line-height:1.65}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 /* 대표 작업 패널 */
-.ph{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:0 var(--m) 16px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:20px;padding:0 var(--m) 16px}
 .ph a{white-space:nowrap;font:700 14px/1 var(--kr);color:var(--body);text-decoration:none}
 .ph a:hover{color:var(--ink)}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 6px}
