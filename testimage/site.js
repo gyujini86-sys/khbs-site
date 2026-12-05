@@ -1,3 +1,9 @@
+/* 디자인 시안 미리보기 */
+(function(){try{var q=new URLSearchParams(location.search).get('theme'),k='khbs-theme';if(q)sessionStorage.setItem(k,q);var t=sessionStorage.getItem(k);if(!t)return;
+if(t!=='base')document.documentElement.dataset.theme=t;
+var b=document.createElement('nav');b.id='tsw';b.setAttribute('aria-label','디자인 시안 고르기');
+[['base','A 블랙'],['paper','B 크림'],['navy','C 네이비'],['charcoal','D 차콜']].forEach(function(x){var a=document.createElement('a');a.href='?theme='+x[0];a.textContent=x[1];if(x[0]===t)a.setAttribute('aria-current','true');b.appendChild(a)});
+document.body.appendChild(b)}catch(e){}})();
 {
 const WORK=[
  ['2026','트라이톤 포커 제주 II 한국어 중계','live','라이브 중계','해외 대회 피드에 한국어 해설을 얹어 라이브 재중계'],
