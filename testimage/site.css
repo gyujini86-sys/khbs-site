@@ -416,3 +416,9 @@ footer .row span:last-child{text-align:right}
 #tsw{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:40;display:flex;gap:0;border:1px solid #3A3631;background:#0A0A0A;font:700 13px/1 var(--kr)}
 #tsw a{padding:11px 14px;color:#D8D1C4;text-decoration:none;white-space:nowrap}
 #tsw a[aria-current=true]{background:#F4EEE2;color:#0A0A0A}
+
+.reelbox{padding:clamp(32px,5vw,72px) var(--m) 0}
+.reelbox .in{max-width:880px;margin:0 auto}
+.reelbox video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--hair)}
+.reelbox p{margin-top:14px;font-size:15px;color:var(--muted)}
+.reelbox p b{display:block;margin-bottom:2px;font:800 18px/1.4 var(--kr);color:var(--ink)}
