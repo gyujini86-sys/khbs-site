@@ -87,3 +87,6 @@ const KAKAO_URL='https://open.kakao.com/o/sZAzVSZi';
   ks.forEach(a=>{a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>e.preventDefault())})}}
 
 }
+
+/* 크루 사진: 터치 화면에서는 눌렀을 때 컬러 */
+document.querySelectorAll('.crew li').forEach(function(li){li.addEventListener('click',function(){var on=li.classList.contains('on');document.querySelectorAll('.crew li.on').forEach(function(x){x.classList.remove('on')});if(!on)li.classList.add('on')})});

@@ -312,8 +312,8 @@ footer .row span:last-child{text-align:right}
 .crew{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
 .crew li{display:flex;flex-direction:column;min-width:0}
 .crew .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--surf);border:1px solid var(--hair)}
-.crew .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.06);transition:filter .5s,transform .9s var(--ease)}
-.crew li:hover .ph img{filter:none;transform:scale(1.04)}
+.crew .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.32) brightness(.97);transition:filter .5s,transform .9s var(--ease)}
+.crew li:hover .ph img,.crew li:focus-within .ph img,.crew li.on .ph img{filter:none;transform:scale(1.04)}
 .crew .ph b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(64px,9vw,120px)/1 var(--kr);color:rgba(244,238,226,.09)}
 .crew .ph .no{position:absolute;left:14px;top:14px;z-index:1;font:700 12px/1 var(--en);letter-spacing:.18em;color:var(--ink)}
 .crew .ph .tag{position:absolute;left:14px;bottom:14px;font:700 12px/1 var(--kr);color:var(--muted)}
@@ -404,3 +404,5 @@ footer .row span:last-child{text-align:right}
 .reelbox video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--hair)}
 .reelbox p{margin-top:14px;font-size:15px;color:var(--muted)}
 .reelbox p b{display:block;margin-bottom:2px;font:800 18px/1.4 var(--kr);color:var(--ink)}
+
+.crew .ph img+.no{text-shadow:0 0 6px rgba(10,10,10,.7)}
