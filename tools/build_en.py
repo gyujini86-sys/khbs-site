@@ -73,7 +73,7 @@ T={
 '트라이톤 포커 중계 화면 앞에서 헤드셋을 쓰고 해설하는 두 사람':'Two commentators in headsets in front of the Triton Poker broadcast','<b>해설 부스</b>테이블과 분리된 공간에서 해설을 진행합니다':'<b>Commentary Booth</b>Commentary runs in a room separate from the table',
 '마이크 네 대가 놓인 팟캐스트 녹화룸':'Podcast room with four microphones','<b>팟캐스트 녹화룸</b>네 명까지 마주 앉아 녹화할 수 있는 전용 룸입니다':'<b>Podcast Room</b>A dedicated room where up to four people can sit facing each other and record',
 # about
-'포커를 스포츠처럼 보여 주는 팀':'The team that shows poker as a sport',
+'포커를 스포츠로 보여 주는 팀':'The team that shows poker as a sport',
 '영상 제작 10년의 뿌리':'Ten years of production behind us','자회사 한큐픽쳐스는 2016년부터 EBS 프로그램 종합편집과 CG, 영화 CG, 기업·기관 영상을 만들어 왔습니다. KHBS는 그 스튜디오와 장비, 제작 인력을 함께 씁니다':'Since 2016 our subsidiary hanQ Pictures has handled online editing and CG for EBS programmes, CG for films, and corporate and public-sector video. KHBS shares its studio, equipment and crew',
 '포커만 600편 넘게':'More than 600 poker videos','홀덤 유튜버 편집 외주에서 시작해 라이브 중계, 위클리 뉴스, 예능, 쇼츠까지 600편 넘는 포커 콘텐츠를 직접 만들었습니다. 그 경험을 이제 클라이언트의 영상에 씁니다':'We started out editing for hold’em YouTubers and have since made over 600 pieces of poker content ourselves, from live broadcasts and weekly news to shows and shorts. That experience now goes into our clients’ videos',
 '사행성 없는 연출':'No gambling-style messaging','환전, 베팅 유도, 결과 보상처럼 오해받을 표현은 처음부터 뺍니다. 플랫폼 정책과 국내 규제를 아는 팀이 만들어야 영상이 오래 살아남습니다':'Anything that could be misread, such as cash-outs, encouragement to bet or rewards tied to results, is left out from the start. Videos last when they are made by a team that knows platform policies and Korean regulations',
@@ -129,7 +129,7 @@ DESC_KO={'':'포커 대회 중계, 포커 예능, 브랜드 영상, 중계 시�
 'services':'대회 라이브 중계, 중계 시스템 구축, 포커 예능, 브랜드·홍보 영상, 모션그래픽, 스튜디오 대관. KHBS가 하는 여섯 가지 일',
 'work':'트라이톤 포커 한국어 중계부터 매장 광고, 팟캐스트, 유튜버 영상 편집까지 KHBS가 만든 포커 영상',
 'studio':'문의부터 납품까지 네 단계와 인천 부평 RFID 테이블 스튜디오의 중계 장비 안내',
-'about':'포커를 스포츠처럼 보여 주는 팀 KHBS. 방송국과 제작사에서 일해 온 크루를 소개합니다',
+'about':'포커를 스포츠로 보여 주는 팀 KHBS. 방송국과 제작사에서 일해 온 크루를 소개합니다',
 'brand':'KHBS 쇼릴과 회사소개서, LED 스크린 영상, 브랜드 가이드를 볼 수 있습니다',
 'contact':'KHBS 제작 문의. 필요한 영상을 골라 보내면 영업일 하루 안에 답을 드립니다'}
 def alt_links(page):
