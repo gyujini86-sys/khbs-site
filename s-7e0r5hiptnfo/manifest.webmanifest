@@ -1,6 +1,6 @@
 {
- "name": "KHBS 직원 한마디",
- "short_name": "직원 한마디",
+ "name": "KHBS 데스크",
+ "short_name": "KHBS 데스크",
  "description": "KHBS 직원용 컨펌 요청과 업무지시",
  "lang": "ko",
  "start_url": "./",
