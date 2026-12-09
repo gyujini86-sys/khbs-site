@@ -293,6 +293,12 @@ footer .row span:last-child{text-align:right}
 .cats p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--muted)}
 .cats .go{margin-top:auto;padding-top:18px;font:700 13px/1 var(--en);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .cats a:hover .go{color:var(--ink)}
+.cats a{position:relative}
+.cats .n{padding-right:58px;line-height:1.35}
+.cats h3{margin-top:10px}
+.cats .ico{position:absolute;top:20px;right:22px;width:46px;height:46px;fill:none;stroke:var(--body);stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter;transition:stroke .2s}
+.cats .ico .a{stroke:var(--accent)}
+.cats a:hover .ico,.cats a:focus-visible .ico{stroke:var(--ink)}
 .pager{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair)}
 .pager a{display:block;padding:30px var(--m);text-decoration:none;transition:background .25s}
 .pager a+a{border-left:1px solid var(--hair);text-align:right}
