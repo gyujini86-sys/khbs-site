@@ -417,3 +417,11 @@ footer .row span:last-child{text-align:right}
 .rundown li:hover .ico{stroke:var(--ink)}
 .rundown li>div:first-child .en,.rundown li>div:first-child h3{grid-column:2}
 @media (max-width:620px){.rundown li>div:first-child{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.rundown .ico{width:44px;height:44px}}
+
+/* 네 단계 아이콘 */
+.steps li{position:relative}
+.steps .ico{position:absolute;top:32px;right:24px;width:46px;height:46px;fill:none;stroke:var(--body);stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.steps li:last-child .ico{right:0}
+.steps .ico .a{stroke:var(--accent)}
+@media (max-width:980px){.steps li:nth-child(even) .ico{right:0}}
+@media (max-width:620px){.steps li .ico{right:0}}
