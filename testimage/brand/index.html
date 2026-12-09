@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@400;700;800&display=swap">
-<link rel="stylesheet" href="/testimage/site.css?v=1209f">
+<link rel="stylesheet" href="/testimage/site.css?v=1209g">
 <style>
 .bgact{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .bgcover{display:block;margin-top:48px;border:1px solid var(--hair)}
@@ -55,8 +55,8 @@
 <main class="page">
 <section class="reelbox" aria-label="KHBS 쇼릴">
   <div class="in">
-    <video src="/showreel.mp4" poster="/testimage/img/poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="KHBS 3D 쇼릴: 카메라, RFID 테이블, 칩과 카드"></video>
-    <p><b>KHBS 쇼릴 2026</b>KHBS가 직접 만든 30초 3D 소개 영상입니다. 소리는 영상 아래 스피커 버튼으로 켤 수 있습니다</p>
+    <button class="reelplay" id="reelplay" type="button" data-src="/showreel.mp4" aria-label="KHBS 쇼릴 재생, 30초"><img src="/testimage/img/poster.jpg" alt="" width="1280" height="720" decoding="async"><span class="go"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z" fill="currentColor"/></svg>쇼릴 재생 · 30초</span></button>
+    <p><b>KHBS 쇼릴 2026</b>KHBS가 직접 만든 30초 3D 소개 영상입니다. 누르면 소리와 함께 재생됩니다</p>
   </div>
 </section>
 <section class="sec" id="led">
@@ -129,6 +129,6 @@
     <span>© 2026 KHBS</span>
   </div>
 </footer>
-<script src="/testimage/site.js?v=1209e"></script>
+<script src="/testimage/site.js?v=1209g"></script>
 </body>
 </html>

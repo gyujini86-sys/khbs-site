@@ -90,3 +90,6 @@ const KAKAO_URL='https://open.kakao.com/o/sZAzVSZi';
 
 /* 크루 사진: 터치 화면에서는 눌렀을 때 컬러 */
 document.querySelectorAll('.crew li').forEach(function(li){li.addEventListener('click',function(){var on=li.classList.contains('on');document.querySelectorAll('.crew li.on').forEach(function(x){x.classList.remove('on')});if(!on)li.classList.add('on')})});
+
+/* 자료실 쇼릴: 누를 때만 영상을 불러온다 */
+{const rp=document.getElementById('reelplay');if(rp)rp.addEventListener('click',()=>{const v=document.createElement('video');v.src=rp.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.loop=true;v.setAttribute('aria-label','KHBS 3D 쇼릴');rp.replaceWith(v);const p=v.play();if(p&&p.catch)p.catch(()=>{})})}
