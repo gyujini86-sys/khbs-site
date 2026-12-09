@@ -154,7 +154,8 @@ var API="https://script.google.com/macros/s/AKfycby_5d5E6_tbJ31fEF2YTWnWcJMmKeUn
 var $=function(id){return document.getElementById(id)};
 var name="",code="",staff=[],data={tasks:[],mine:[]},busy=false,authed=false;
 try{name=localStorage.getItem("khbs-staff-name")||"";code=localStorage.getItem("khbs-staff-code")||""}catch(e){}
-function keep(){try{if(name)localStorage.setItem("khbs-staff-name",name);else localStorage.removeItem("khbs-staff-name");if(code)localStorage.setItem("khbs-staff-code",code);else localStorage.removeItem("khbs-staff-code")}catch(e){}}
+if(!name||!code){name="";code=""}
+function keep(){try{if(name&&code&&authed){localStorage.setItem("khbs-staff-name",name);localStorage.setItem("khbs-staff-code",code)}else{localStorage.removeItem("khbs-staff-name");localStorage.removeItem("khbs-staff-code")}}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function setStatus(t){$("status").textContent=t||""}
 function today(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
@@ -182,10 +183,10 @@ async function load(){
     var j=await post({action:"load"});
     if(!j)throw 0;
     if(!j.ok){if(j.error==="bad_code"||j.error==="locked"||j.error==="unknown_name"){denied(j.error);if(j.error==="unknown_name")loadNames();return}throw 0}
-    authed=true;data=j;setStatus("");render();
+    authed=true;keep();data=j;setStatus("");render();
   }catch(e){
     if(authed)setStatus("새로 불러오지 못했습니다. 보이는 내용이 최신이 아닐 수 있습니다.");
-    else{render();$("codeStatus").textContent="확인하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."}
+    else{if(!staff.length)loadNames();render();$("codeStatus").textContent="확인하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."}
   }
 }
 function render(){
@@ -227,7 +228,7 @@ async function tryCode(){
   code=v;$("codeOk").disabled=true;$("codeStatus").textContent="확인하는 중입니다.";
   await load();
   $("codeOk").disabled=false;
-  if(authed){keep();$("code").value="";$("codeStatus").textContent=""}
+  if(authed){$("code").value="";$("codeStatus").textContent=""}
 }
 $("codeOk").addEventListener("click",tryCode);
 $("code").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();tryCode()}});
@@ -250,7 +251,7 @@ $("installBtn").addEventListener("click",async function(){if(!deferred)return;de
 if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$("installText").textContent="아이폰은 사파리 아래쪽 공유 버튼을 누른 뒤 「홈 화면에 추가」를 누르면 앱처럼 설치됩니다.";$("installBtn").hidden=true;$("install").hidden=false}
 render();
 if(name&&code)load();
-if(!name)loadNames();
+else loadNames();
 setInterval(function(){if(!document.hidden&&authed)load()},30000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&authed)load()});
 })();
