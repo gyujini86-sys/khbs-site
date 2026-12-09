@@ -13,12 +13,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="KHBS 데스크">
 <title>KHBS 데스크</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <style>
 /* KHBS Brand Guidelines 1.0 다크 그리드. 검정 바탕, 크림 글자, 빨강은 머리 선과 표지 라벨에만. 각진 모서리, 가는 선. */
 :root{--ground:#0A0A0A;--ink:#F4EEE2;--accent:#D9483B;--body:#D8D1C4;--muted:#A8A196;--hairline:#3A3631;--fill:#1A1917;--fill-2:#2B2926;
---en:"Montserrat","Noto Sans KR",system-ui,sans-serif;--kr:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:dark}
+--en:"Montserrat",system-ui,-apple-system,sans-serif;--kr:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ground);color:var(--body);font-family:var(--kr);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
 body{padding:0 16px 48px}
@@ -33,7 +34,7 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 .top .label{line-height:1.5}
 .top .label b{display:block;font-weight:700;color:var(--ink)}
 .top img{display:block;width:104px;height:auto;margin:6px 0}
-.hero{padding:26px 0 22px;border-bottom:2px solid var(--hairline);background:var(--ground) url(bg.png) right -40px top -30px/760px auto no-repeat}
+.hero{padding:26px 0 22px;border-bottom:2px solid var(--hairline);background:var(--ground) url(bg.webp) right -40px top -30px/760px auto no-repeat}
 .hero .label{color:var(--accent)}
 .hero h1{margin:6px 0 0;font-family:var(--kr);font-weight:800;font-size:clamp(26px,7vw,44px);line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
 .hero p{margin:0;font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--muted)}
@@ -81,6 +82,7 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 .sub{margin:18px 0 0}
 .sub .label{display:block;padding-bottom:6px;border-bottom:1px solid var(--hairline)}
 .sent li{padding:10px 0}
+.sync{margin-left:10px;font-size:12px;font-weight:700;color:var(--muted)}
 .sent b{font-weight:400;color:var(--body);font-size:15px}
 .txt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .pbtn{min-height:36px;padding:0 10px;font-size:13px;font-weight:700;background:none;border:1px solid var(--hairline);color:var(--ink)}
@@ -102,7 +104,7 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 <div class="wrap">
 <header class="top">
   <div class="label"><b>KHBS</b>직원용</div>
-  <img src="logo.png" alt="KHBS" width="104" height="30">
+  <img src="logo.webp" alt="KHBS" width="104" height="30" decoding="async">
 </header>
 <div class="hero">
   <div class="label">컨펌 요청 · 업무지시</div>
@@ -141,7 +143,7 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 <div id="vMain" hidden>
 <section class="sec">
   <div class="label"><b>01</b>이름</div>
-  <div class="me"><strong id="meName"></strong><button type="button" id="change">나가기</button></div>
+  <div class="me"><strong id="meName"></strong><span id="syncing" class="sync" hidden>새로 받는 중</span><button type="button" id="change">나가기</button></div>
 </section>
 <section class="sec">
   <label class="label" for="box"><b>02</b>컨펌 요청</label>
@@ -174,7 +176,12 @@ var $=function(id){return document.getElementById(id)};
 var name="",code="",staff=[],data={tasks:[],mine:[]},busy=false,authed=false,checking=false,loadErr=false;
 try{name=localStorage.getItem("khbs-staff-name")||"";code=localStorage.getItem("khbs-staff-code")||""}catch(e){}
 if(!name||!code){name="";code=""}else checking=true;
-function keep(){try{if(name&&code&&authed){localStorage.setItem("khbs-staff-name",name);localStorage.setItem("khbs-staff-code",code)}else{localStorage.removeItem("khbs-staff-name");localStorage.removeItem("khbs-staff-code")}}catch(e){}}
+/* 지난번에 받아 둔 내용을 먼저 보여 주고 뒤에서 새로 받는다. */
+var fresh=true;
+try{staff=JSON.parse(localStorage.getItem("khbs-staff-names")||"[]")||[]}catch(e){staff=[]}
+if(name&&code){try{var cd=JSON.parse(localStorage.getItem("khbs-staff-data")||"null");if(cd&&cd.name===name&&cd.data&&Array.isArray(cd.data.tasks)&&Array.isArray(cd.data.mine)){data=cd.data;authed=true;checking=false;fresh=false}}catch(e){}}
+function stash(){try{localStorage.setItem("khbs-staff-data",JSON.stringify({name:name,data:{tasks:(data.tasks||[]).slice(0,60),mine:(data.mine||[]).slice(0,15)}}))}catch(e){}}
+function keep(){try{if(name&&code&&authed){localStorage.setItem("khbs-staff-name",name);localStorage.setItem("khbs-staff-code",code)}else{localStorage.removeItem("khbs-staff-name");localStorage.removeItem("khbs-staff-code");localStorage.removeItem("khbs-staff-data")}}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var stTimer=null;function setStatus(t){$("status").textContent=t||"";clearTimeout(stTimer);if(t)stTimer=setTimeout(function(){$("status").textContent=""},7000)}
 function today(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
@@ -205,7 +212,7 @@ function denied(err){
 }
 async function loadNames(){
   if(window.DEMO){staff=window.DEMO_STAFF||[];render();return}
-  try{var r=await fetch(API+"?t="+Date.now()),j=await r.json();if(!j||!j.ok)throw 0;staff=j.staff||[];$("whoStatus").hidden=true;render()}
+  try{var r=await fetch(API+"?t="+Date.now()),j=await r.json();if(!j||!j.ok)throw 0;staff=j.staff||[];try{localStorage.setItem("khbs-staff-names",JSON.stringify(staff))}catch(e){}$("whoStatus").hidden=true;render()}
   catch(e){$("whoStatus").hidden=false;$("whoStatus").textContent="불러오지 못했습니다. 인터넷 연결을 확인하고 화면을 다시 열어 주세요."}
 }
 async function load(){
@@ -214,7 +221,7 @@ async function load(){
     var j=await post({action:"load"});
     if(!j)throw 0;
     if(!j.ok){if(j.error==="bad_code"||j.error==="locked"||j.error==="unknown_name"){denied(j.error);if(j.error==="unknown_name")loadNames();return}throw 0}
-    authed=true;checking=false;keep();data=j;setStatus("");render();
+    authed=true;checking=false;fresh=true;keep();data=j;stash();setStatus("");render();
   }catch(e){
     if(!authed&&checking){loadErr=true;render();return}
     if(authed)setStatus("새로 불러오지 못했습니다. 보이는 내용이 최신이 아닐 수 있습니다.");
@@ -232,7 +239,7 @@ function render(){
     return;
   }
   if(view==="code"){$("codeName").textContent=name;return}
-  $("meName").textContent=name+" 님";
+  $("meName").textContent=name+" 님";$("syncing").hidden=fresh;
   var ae=document.activeElement;if(ae&&ae.tagName==="TEXTAREA"&&ae!==$("box")&&$("vMain").contains(ae))return;
   var t=$("tasks");t.textContent="";
   var list=(data.tasks||[]).slice().sort(function(a,b){return (a.done?1:0)-(b.done?1:0)});
