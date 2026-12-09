@@ -1,2 +1,6 @@
 User-agent: *
+Allow: /
 Disallow: /testimage/
+Disallow: /tools/
+
+Sitemap: https://khbs.co.kr/sitemap.xml

@@ -3,35 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KHBS</title>
-<meta name="description" content="KHBS 홀덤 콘텐츠 제작소">
-<style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
-  #sound {
-    position: fixed; right: 20px; bottom: 20px; z-index: 2;
-    padding: 10px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
-    background: rgba(0,0,0,.45); color: #fff; font: 14px/1 -apple-system, "Pretendard", sans-serif;
-    cursor: pointer;
-  }
-</style>
+<title>KHBS 포커 콘텐츠 제작소</title>
+<meta name="description" content="포커 대회 중계, 포커 예능, 브랜드 영상, 중계 시스템 구축. 포커만 찍어 온 외주 제작사 KHBS">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KHBS">
+<meta property="og:url" content="https://khbs.co.kr/">
+<meta property="og:title" content="KHBS 포커 콘텐츠 제작소">
+<meta property="og:description" content="포커 대회 중계, 포커 예능, 브랜드 영상, 중계 시스템 구축. 포커만 찍어 온 외주 제작사 KHBS">
+<meta property="og:image" content="https://khbs.co.kr/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://khbs.co.kr/">
+<link rel="alternate" hreflang="ko" href="https://khbs.co.kr/">
+<link rel="alternate" hreflang="en" href="https://khbs.co.kr/en/">
+<link rel="alternate" hreflang="x-default" href="https://khbs.co.kr/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="/site.css?v=1210c">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body>
-<video id="reel" autoplay muted loop playsinline preload="auto">
-  <source src="showreel.mp4" type="video/mp4">
-  <source src="20261122_KHBS%EC%86%8C%EA%B0%9C_%EC%87%BC%EB%A6%B4_06.mp4" type="video/mp4">
-</video>
-<button id="sound" type="button">소리 켜기</button>
-<script>
-  var v = document.getElementById('reel'), b = document.getElementById('sound');
-  b.addEventListener('click', function () {
-    v.muted = !v.muted;
-    b.textContent = v.muted ? '소리 켜기' : '소리 끄기';
-    if (!v.muted) v.play();
-  });
-</script>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+
+<nav class="nav" aria-label="주 메뉴">
+  <a href="/" aria-label="KHBS 처음으로"><img src="/img/khbs-cream.png" alt="KHBS" width="91" height="26"></a>
+  <ul>
+    <li><a href="/services/">제작 분야</a></li>
+    <li><a href="/work/">작업</a></li>
+    <li><a href="/studio/">제작 방식·스튜디오</a></li>
+    <li><a href="/about/">회사소개</a></li>
+    <li><a href="/brand/">자료실</a></li>
+  </ul>
+  <a class="lg" href="/en/" lang="en" hreflang="en" aria-label="View in English">EN</a>
+  <a class="btn" href="/contact/">제작 문의</a>
+</nav>
+
+<main class="page">
+<header class="hero" id="top">
+  <img class="poster art" src="/img/hero-table.svg?v=5" alt="붉은 조명이 비치는 홀덤 방송 테이블 그림" width="1000" height="730">
+  <div class="scrim"></div>
+  <div class="copy">
+    <p class="lab">Poker Content Studio</p>
+    <h1><span>Poker,</span><span>Produced.</span></h1>
+    <p class="kr">포커만 찍는 외주 제작사, KHBS</p>
+    <p class="sub">대회 라이브 중계부터 포커 예능, 브랜드 영상, 송출 시스템 구축까지. <span class="nb">기획·촬영·그래픽·송출·편집</span>을 한 팀이 맡습니다</p>
+    <div class="acts">
+      <a class="btn" href="/contact/">제작 문의하기</a>
+      <a class="btn ghost" href="/work/">작업 보기</a>
+    </div>
+  </div>
+</header>
+
+<section class="lower" aria-label="KHBS 한눈에">
+  <div data-rv><b>600+</b><span>제작한 포커 콘텐츠</span></div>
+  <div data-rv><b>8 CAM</b><span>PTZ 멀티캠 라이브 송출</span></div>
+  <div data-rv><b>RFID</b><span>핸드 자동 인식 중계 테이블</span></div>
+  <div data-rv><b>2016</b><span>자회사 한큐픽쳐스의 영상 제작 경력</span></div>
+</section>
+<section class="picks" aria-label="대표 작업">
+  <div class="ph" data-rv><span class="lab">Selected Work</span><a href="/work/">작업 91건 전체 보기 →</a></div>
+  <div class="pk"><a href="/work/" data-rv><span class="pic"><img src="/img/work/n03.jpg" alt="" width="1440" height="546" loading="lazy" decoding="async"></span><span class="c">라이브 중계</span><span class="t">트라이톤 포커 제주 II</span></a><a href="/work/" data-rv><span class="pic"><img src="/img/work/d00.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async"></span><span class="c">행사·홍보 영상</span><span class="t">드림카지노 홍보영상</span></a><a href="/work/" data-rv><span class="pic"><img src="/img/work/n14.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async"></span><span class="c">라이브 중계</span><span class="t">KHBS 미스테리바운티</span></a><a href="/work/" data-rv><span class="pic"><img src="/img/work/0325.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async"></span><span class="c">라이브 중계</span><span class="t">치즈 매장대항전</span></a></div>
+  <div class="with" data-rv><span class="lab">함께한 곳</span><ul><li>트라이톤 포커</li><li>APL</li><li>JOPT</li><li>HGP</li><li>치즈</li><li>코인포커</li><li>드림카지노</li><li>J-DEUCE</li></ul></div>
+</section>
+
+
+<section class="sec" id="menu">
+  <header data-rv="line"><span class="num">MENU</span><span class="lab">Index</span></header>
+  <div class="main" data-rv="line">
+    <h2 data-rv="head">무엇부터 보시겠어요?</h2>
+    <p class="lead" data-rv>필요한 내용만 골라 보실 수 있게 페이지를 나눴습니다</p>
+    <div class="cats">
+      <a href="/services/" data-rv><svg class="ico" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false"><rect class="a" x="6" y="10" width="10" height="11"/><rect x="19" y="10" width="10" height="11"/><rect x="32" y="10" width="10" height="11"/><rect x="6" y="27" width="10" height="11"/><rect x="19" y="27" width="10" height="11"/><rect x="32" y="27" width="10" height="11"/></svg><span class="n">01 · Services</span><h3>제작 분야</h3><p>대회 중계부터 예능, 브랜드 영상, 대관까지 여섯 가지 일을 합니다</p><span class="go">보러 가기 →</span></a>
+      <a href="/work/" data-rv><svg class="ico" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false"><rect x="5" y="7" width="38" height="23"/><path class="a" d="M20.5 13.5l8 5-8 5z"/><path d="M5 36h38M5 42h24"/></svg><span class="n">02 · Work</span><h3>작업</h3><p>지금까지 찍어 온 대회와 영상 목록입니다</p><span class="go">보러 가기 →</span></a>
+      <a href="/studio/" data-rv><svg class="ico" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false"><rect x="5" y="9" width="8" height="8"/><rect x="20" y="9" width="8" height="8"/><rect class="a" x="35" y="9" width="8" height="8"/><path d="M13 13h7M28 13h7"/><rect x="7" y="26" width="34" height="15" rx="7.5"/></svg><span class="n">03 · Process · Studio</span><h3>제작 방식·스튜디오</h3><p>문의부터 납품까지의 순서와 인천 부평 스튜디오 장비입니다</p><span class="go">보러 가기 →</span></a>
+      <a href="/about/" data-rv><svg class="ico" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false"><circle cx="24" cy="14" r="5.5"/><path d="M13 41v-5a11 11 0 0 1 22 0v5"/><circle cx="8.5" cy="21" r="3.5"/><path d="M3 41v-4a6 6 0 0 1 6-6"/><circle class="a" cx="39.5" cy="21" r="3.5"/><path class="a" d="M45 41v-4a6 6 0 0 0-6-6"/></svg><span class="n">04 · About</span><h3>회사소개</h3><p>KHBS가 어떤 팀인지, 누가 현장을 지키는지 소개합니다</p><span class="go">보러 가기 →</span></a>
+      <a href="/brand/" data-rv><svg class="ico" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false"><path d="M5 11h14l4 5h20v25H5z"/><path class="a" d="M24 22v11M19.5 28.5l4.5 4.5 4.5-4.5"/></svg><span class="n">05 · Library</span><h3>자료실</h3><p>쇼릴과 LED 스크린 영상, 브랜드 가이드를 모았습니다</p><span class="go">보러 가기 →</span></a>
+      <a href="/contact/" data-rv><svg class="ico" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false"><path d="M6 8h36v24H23l-9 9v-9H6z"/><path class="a" d="M14 17h20M14 24h12"/></svg><span class="n">06 · Contact</span><h3>제작 문의</h3><p>문의서를 보내거나 카톡으로 바로 물어보실 수 있습니다</p><span class="go">보러 가기 →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="row" data-rv>
+    <span>주식회사 케이에이치비에스 · 포커 콘텐츠 제작소</span>
+    <span>인천 부평구 원적로 425-1 2층 · khbshelp@gmail.com</span>
+    <span>© 2026 KHBS</span>
+  </div>
+</footer>
+<script src="/site.js?v=1210c"></script>
 </body>
 </html>

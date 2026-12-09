@@ -1,12 +1,12 @@
 import re,json,os
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','testimage','')
-V='1210b'
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','')
+V='1210c'
 CAT={'라이브 중계':'Live Broadcast','행사·홍보 영상':'Event & Promo','매장 광고':'Store Ads','콘텐츠·팟캐스트':'Content & Podcast','유튜버 영상 편집':'YouTuber Editing'}
 N={0:'J-DEUCE Tournament of Champions',1:'KHBS Mystery Bounty',2:'KHBS Sit & Go',3:'Dealer Team HAN',4:'Runner Guwol × Bupyeong Special',5:'Airline Elite 9',6:'Korea vs Japan',7:'Holdem Fish Hyung · 10K Subscriber Event',8:'CHEEZEE Store Battle',9:'APL Osaka Charity Event',10:'APS',11:'POD',12:'Newstone Arena MOROS Promo',13:'Overlay Hunter',14:'Winnable Assemble',15:'Poker Girls',16:'Heads Up · Training Video',17:'Heads Up · Feature Table Broadcast',18:'Holdem School',19:'AHI',20:'HPT Mokpo',21:'JPT Challenge Jeju',22:'LV Holdem Lounge Jangan',23:'PIMS Ilsan La Festa',24:'TT Meokgol',25:'UTG Bupyeong',26:'NUTS Balsan',27:'Newstone Gangnam',28:'Double Up Sinchon',29:'The Holic Hwaseong',30:'Tteumyeon Naekko Beomgye',31:'Runner Pub Beomgye',32:'Runner Pub Bupyeong',33:'Runner Pub Ansan',34:'Made Wonju',35:'Bluff Poker Cheonan',36:'Big Boss Gyesan',37:'Circus Cheonho',38:'Seed Cat',39:'Ares Poker Venue Hwajeong',40:'N Poker Ilsan La Festa',41:'Elysia Dongtan',42:'Orame Incheon Dongchun',43:'Winners Benefit Gangnam',44:'Wizard Wirye',46:'CHEEZEE Juan',47:'Crown Incheon Yonghyeon',48:'Crypto77 Bucheon',49:'Club Dopa Gangnam',50:'Toschelin',51:'Four Card Seomyeon',52:'Poker Chip Balsan',53:'People Eye',54:'Hijack Lounge Gongneung',55:'Holdem Place Yeongdeungpo',56:'Holdem World Sangam',57:'KHBS Weekly News',58:'CHEEZEE Training Video',59:'CHEEZEE University',60:'Podcast Titles',61:'Wolf King, Grinders, Jjaek Jjaek',62:'Wolf King, Prof. Kim Yongjin, Koo Doha, King Jo · Casino Episode',63:'Wolf King, Rabong, Linda G, Ahn Sungjun',64:'Wolf King, Park Jaehyung, Kim Sujung',65:'Wolf King, Hwang Hyung, Kkarangi',66:'Good Fold',67:'Kim Kibeom · APPT',68:'Kim Kibeom · Quads Series',69:'Kim Kibeom · Club Dopa Lecture',70:'Kim Namhyung',71:'Kkarangi',72:'Kkotboda Holdem',73:'Nokhaeng Sudit',74:'Dodo Holdem',75:'Olin Holdem',76:'Ppabam',77:'Sora Holdem',78:'Soms',79:'Sulju Seoju',80:'Steve Ye',82:'Charity Event Live',83:'Sunny Holdem',84:'Eungyeol',85:'Jjeongi Holdem',86:'Pochinyeo',87:'Triton Poker Jeju II Korean Broadcast',88:'Triton Poker Northern Cyprus Korean Broadcast',90:'Kim Kibeom · Netflix Set Film',92:'Casey',93:'Overlay Hunter Meetup',94:'Dream Casino Promo Film'}
 LED={'봄':'Spring','설':'Lunar New Year','치즈':'CHEEZEE','코인포커':'CoinPoker','크리스마스':'Christmas','한일전':'Korea vs Japan','KHBS':'KHBS'}
 DESC={'':'Live tournament broadcasts, poker entertainment, brand films and broadcast system builds. KHBS is a Korean production studio that films nothing but poker.',
 'services':'Six services from KHBS: tournament live broadcast, broadcast system builds, poker entertainment, brand films, motion graphics and studio rental.',
-'work':'91 poker projects by KHBS: live broadcasts, event and promo films, store ads, podcasts and YouTuber edits.',
+'work':'Poker projects by KHBS: live broadcasts, event and promo films, store ads, podcasts and YouTuber edits.',
 'studio':'How KHBS works, in four steps, and the equipment at our RFID table studio in Bupyeong, Incheon.',
 'about':'KHBS is a Korean team that presents poker as a sport. Meet the crew behind the cameras.',
 'brand':'KHBS showreel, LED screen visuals and brand guidelines.',
@@ -99,7 +99,7 @@ T={
 'KHBS 브랜드 가이드 1.0':'KHBS Brand Guidelines 1.0','로고와 로크업, 컬러, 서체, 그래픽 요소를 어떻게 쓰는지 정리한 기준입니다. 협업 콘텐츠나 파트너 그래픽에 KHBS를 넣을 때 이 가이드를 따라 주세요':'The standard for using the logo, lockups, colour, typefaces and graphic elements. Please follow it when placing KHBS in collaborative content or partner graphics. The guide itself is written in Korean',
 'PDF 다운로드 (33쪽 · 1.1MB)':'Download PDF (33 pages · 1.1MB)','PDF 바로 보기':'View PDF','KHBS 브랜드 가이드 표지':'KHBS brand guidelines cover',
 '<h3>목차</h3>':'<h3>Contents</h3>','<h3>로고</h3>':'<h3>Logo</h3>','<h3>로고 로크업</h3>':'<h3>Logo Lockup</h3>','<h3>컬러</h3>':'<h3>Colour</h3>','<h3>서체</h3>':'<h3>Typefaces</h3>','<h3>그래픽 요소</h3>':'<h3>Graphic Elements</h3>',
-'로고 원본 파일이 필요하시면 <a href="/testimage/contact/">제작 문의</a>나 khbshelp@gmail.com으로 요청해 주세요':'Need the original logo files? Ask through <a href="/testimage/contact/">Contact</a> or khbshelp@gmail.com',
+'로고 원본 파일이 필요하시면 <a href="/contact/">제작 문의</a>나 khbshelp@gmail.com으로 요청해 주세요':'Need the original logo files? Ask through <a href="/contact/">Contact</a> or khbshelp@gmail.com',
 'KHBS_Company_Profile_2026_KR.pdf':'KHBS_Company_Profile_2026_EN.pdf','회사소개서 PDF 내려받기 (8쪽 · 3.8MB)':'Company profile PDF (8 pages · 3.4MB)','rel="noopener">바로 보기</a></div>':'rel="noopener">View</a></div>',
 # contact
 '어떤 영상이 필요하세요?':'What do you need filmed?','골라 주시면 문의서가 옆에서 바로 만들어집니다. 연락처만 적고 「문의 보내기」를 누르면 KHBS로 바로 전달됩니다. 영업일 하루 안에 답을 드립니다':'Pick what applies and the brief builds itself alongside. Add your contact details, press “Send brief”, and it goes straight to KHBS. We reply within one business day',
@@ -123,30 +123,41 @@ KEYS=sorted(T,key=len,reverse=True)
 PAGES=['','services','work','studio','about','brand','contact']
 def sw(page,en):
     # language switch inserted before the contact button in nav
-    href='/testimage/'+('' if en else 'en/')+(page+'/' if page else '')
+    href='/'+('' if en else 'en/')+(page+'/' if page else '')
     return f'<a class="lg" href="{href}" lang="{"ko" if en else "en"}" hreflang="{"ko" if en else "en"}" aria-label="{"한국어로 보기" if en else "View in English"}">{"KO" if en else "EN"}</a>\n  '
+DESC_KO={'':'포커 대회 중계, 포커 예능, 브랜드 영상, 중계 시스템 구축. 포커만 찍어 온 외주 제작사 KHBS',
+'services':'대회 라이브 중계, 중계 시스템 구축, 포커 예능, 브랜드·홍보 영상, 모션그래픽, 스튜디오 대관. KHBS가 하는 여섯 가지 일',
+'work':'트라이톤 포커 한국어 중계부터 매장 광고, 팟캐스트, 유튜버 영상 편집까지 KHBS가 만든 포커 영상',
+'studio':'문의부터 납품까지 네 단계와 인천 부평 RFID 테이블 스튜디오의 중계 장비 안내',
+'about':'포커를 스포츠처럼 보여 주는 팀 KHBS. 방송국과 제작사에서 일해 온 크루를 소개합니다',
+'brand':'KHBS 쇼릴과 회사소개서, LED 스크린 영상, 브랜드 가이드를 볼 수 있습니다',
+'contact':'KHBS 제작 문의. 필요한 영상을 골라 보내면 영업일 하루 안에 답을 드립니다'}
 def alt_links(page):
     p=(page+'/' if page else '')
-    return f'<link rel="alternate" hreflang="ko" href="https://khbs.co.kr/testimage/{p}">\n<link rel="alternate" hreflang="en" href="https://khbs.co.kr/testimage/en/{p}">\n'
+    return f'<link rel="canonical" href="https://khbs.co.kr/{p}">\n<link rel="alternate" hreflang="ko" href="https://khbs.co.kr/{p}">\n<link rel="alternate" hreflang="en" href="https://khbs.co.kr/en/{p}">\n<link rel="alternate" hreflang="x-default" href="https://khbs.co.kr/{p}">\n'
 left={}
 for page in PAGES:
     src=R+(page+'/' if page else '')+'index.html'
     s=open(src,encoding='utf-8').read()
     # --- refresh KO page: version, switch, hreflang
     s=re.sub(r'site\.(css|js)\?v=\w+',lambda m:f'site.{m.group(1)}?v={V}',s)
-    s=re.sub(r'<a class="lg".*?</a>\n  ','',s,flags=re.S); s=re.sub(r'<link rel="alternate" hreflang[^>]*>\n','',s)
-    s=s.replace('<a class="btn" href="/testimage/contact/">제작 문의</a>\n</nav>',sw(page,False)+'<a class="btn" href="/testimage/contact/">제작 문의</a>\n</nav>',1)
+    s=re.sub(r'<a class="lg".*?</a>\n  ','',s,flags=re.S); s=re.sub(r'<link rel="(?:alternate|canonical)"[^>]*>\n','',s)
+    s=re.sub(r'<meta name="robots"[^>]*>\n','',s)
+    s=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m.group(1)+DESC_KO[page],s)
+    s=re.sub(r'(og:description" content=")[^"]*',lambda m:m.group(1)+DESC_KO[page],s)
+    s=s.replace('<a class="btn" href="/contact/">제작 문의</a>\n</nav>',sw(page,False)+'<a class="btn" href="/contact/">제작 문의</a>\n</nav>',1)
     assert 'class="lg"' in s,page
     s=s.replace('<link rel="preconnect"',alt_links(page)+'<link rel="preconnect"',1)
     open(src,'w',encoding='utf-8').write(s)
     # --- EN page
     e=s.replace(sw(page,False),sw(page,True))
     e=e.replace('<html lang="ko">','<html lang="en">')
+    e=e.replace(f'<link rel="canonical" href="https://khbs.co.kr/{page+"/" if page else ""}">',f'<link rel="canonical" href="https://khbs.co.kr/en/{page+"/" if page else ""}">')
     e=re.sub(r'<title>.*?</title>','<title>'+TITLE[page]+'</title>',e)
     e=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m.group(1)+DESC[page],e)
     e=re.sub(r'(og:description" content=")[^"]*',lambda m:m.group(1)+DESC[page],e)
     e=re.sub(r'(og:title" content=")[^"]*',lambda m:m.group(1)+TITLE[page],e)
-    e=e.replace('og:url" content="https://khbs.co.kr/testimage/','og:url" content="https://khbs.co.kr/testimage/en/')
+    e=e.replace('og:url" content="https://khbs.co.kr/','og:url" content="https://khbs.co.kr/en/')
     e=e.replace('<meta property="og:site_name"','<meta property="og:locale" content="en_US">\n<meta property="og:site_name"')
     if page=='work':
         m=re.search(r'const G=(\[.*?\]);',e,re.S); G=json.loads(m.group(1))
@@ -170,8 +181,8 @@ for page in PAGES:
         e=re.sub(r'\s*<p class="kwait"[^>]*>[^<]*</p>','',e)
     for k in KEYS: e=e.replace(k,T[k])
     # links to pages -> /en/
-    e=re.sub(r'href="/testimage/(?:(services|work|studio|about|brand|contact)/)?"',lambda m:'href="/testimage/en/'+((m.group(1)+'/') if m.group(1) else '')+'"',e)
-    e=e.replace(f'href="/testimage/en/{page+"/" if page else ""}" lang="ko"',f'href="/testimage/{page+"/" if page else ""}" lang="ko"')
+    e=re.sub(r'href="/(?:(services|work|studio|about|brand|contact)/)?"',lambda m:'href="/en/'+((m.group(1)+'/') if m.group(1) else '')+'"',e)
+    e=e.replace(f'href="/en/{page+"/" if page else ""}" lang="ko"',f'href="/{page+"/" if page else ""}" lang="ko"')
     e=e.replace('&amp;amp;','&amp;')
     parts=re.split(r'(<script>.*?</script>)',e,flags=re.S)
     e=''.join(x if x.startswith('<script>') else re.sub(r'(>[^<]*?) & ([^<]*?<)',r'\1 &amp; \2',re.sub(r'(>[^<]*?) & ([^<]*?<)',r'\1 &amp; \2',x)) for x in parts)
