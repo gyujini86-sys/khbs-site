@@ -406,3 +406,6 @@ footer .row span:last-child{text-align:right}
 .reelbox p b{display:block;margin-bottom:2px;font:800 18px/1.4 var(--kr);color:var(--ink)}
 
 .crew .ph img+.no{text-shadow:0 0 6px rgba(10,10,10,.7)}
+
+.crew li.lead-card .ph{aspect-ratio:4/3}
+.crew li.lead-card .ph img{object-position:50% 12%}
