@@ -222,7 +222,7 @@ function photoView(id,label){
   });
   w.appendChild(b);return w;
 }
-function short(at){return String(at||"").slice(5,16).replace("-","/")}
+function short(at){var m=/(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D+(\d{1,2}):(\d{2})/.exec(String(at||""));if(!m)return String(at||"").slice(0,16);var p=function(n){return ("0"+n).slice(-2)};return p(m[2])+"/"+p(m[3])+" "+p(m[4])+":"+m[5]}
 async function post(body){
   if(window.DEMO)return window.DEMO(body);
   body.name=name;body.code=code;
