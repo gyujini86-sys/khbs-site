@@ -53,7 +53,7 @@ send.addEventListener('click',async()=>{
  try{
   const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),20000);
   const r=await fetch('https://api.web3forms.com/submit',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
-   access_key:'1b689cd7-afe7-4763-90d9-e3fb9fd07f9b',subject:'[제작 문의] '+(val('org')||kinds[0]||'KHBS 홈페이지'),from_name:'KHBS 홈페이지 문의',botcheck:'',
+   access_key:'1b689cd7-afe7-4763-90d9-e3fb9fd07f9b',subject:'[제작 문의] '+(val('org')||kinds[0]||'KHBS 홈페이지'),from_name:'KHBS 홈페이지 문의',botcheck:(document.getElementById('honey')||{}).value||'',
    '제작 분야':kinds.join(', ')||'미정','희망 일정':val('date')||'미정','촬영·중계 일수':val('days')||'미정','장소':val('where')||'미정','예산대':val('budget')||'상담 후 결정','회사·대회명':val('org')||'-','담당자 연락처':val('who'),'추가 내용':val('memo')||'-'})});
   clearTimeout(tm);
   const j=await r.json().catch(()=>({}));
