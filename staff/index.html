@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<title>KHBS 직원 한마디</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* KHBS Brand Guidelines 1.0 다크 그리드. 검정 바탕, 크림 글자, 빨강은 머리 선과 표지 라벨에만. 각진 모서리, 가는 선. */
+:root{--ground:#0A0A0A;--ink:#F4EEE2;--accent:#D9483B;--body:#D8D1C4;--muted:#A8A196;--hairline:#3A3631;--fill:#1A1917;--fill-2:#2B2926;
+--en:"Montserrat","Noto Sans KR",system-ui,sans-serif;--kr:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--body);font-family:var(--kr);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body{padding:0 16px 48px}
+.wrap{max-width:920px;margin:0 auto}
+button,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:none;border:1px solid var(--hairline);min-height:44px;padding:0 14px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.label{font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 14px;border-bottom:1px solid var(--accent)}
+.top .label{line-height:1.5}
+.top .label b{display:block;font-weight:700;color:var(--ink)}
+.top img{display:block;width:104px;height:auto;margin:6px 0}
+.hero{padding:26px 0 22px;border-bottom:2px solid var(--hairline);background:var(--ground) url(bg.png) right -40px top -30px/760px auto no-repeat}
+.hero .label{color:var(--accent)}
+.hero h1{margin:6px 0 0;font-family:var(--kr);font-weight:800;font-size:clamp(26px,7vw,44px);line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.hero p{margin:0;font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--muted)}
+.sec{display:grid;grid-template-columns:1fr;gap:10px;padding:16px 0 18px;border-bottom:2px solid var(--hairline)}
+.sec>.label b{color:var(--ink);margin-right:8px}
+.sec>div:last-child{min-width:0}
+@media (min-width:700px){.sec{grid-template-columns:150px 1fr;gap:24px;padding:22px 0 24px}.hero{padding:40px 0 32px;background-position:right -60px top -40px;background-size:1400px auto}}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who button{min-height:72px;font-size:20px;font-weight:800;color:var(--ink);text-align:left;padding:0 16px}
+.who button:hover{border-color:var(--ink)}
+.lead{margin:0 0 12px;font-size:15px;color:var(--body)}
+.me{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.me strong{font-size:22px;font-weight:800;color:var(--ink)}
+.me button{min-height:36px;font-size:13px;color:var(--muted)}
+.composer{background:var(--fill);border:1px solid var(--hairline)}
+.composer:focus-within{border-color:var(--ink)}
+.composer textarea{display:block;width:100%;min-height:96px;resize:none;background:none;border:0;outline:0;padding:12px 12px 4px;color:var(--ink);font-size:17px;line-height:1.5}
+.composer textarea::placeholder{color:var(--muted)}
+.bar{display:flex;align-items:center;padding:4px}
+#send{margin-left:auto;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;background:var(--ink);color:var(--ground);border:0}
+#send svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square}
+#send:disabled{background:var(--fill-2);color:var(--muted);cursor:default}
+#status{min-height:20px;margin:8px 0 0;font-size:13px;color:var(--muted)}
+#status:empty{display:none}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--hairline)}
+.chk{flex:none;width:28px;height:28px;min-height:28px;padding:0;margin-top:2px;border:2px solid var(--muted);font-family:var(--en);font-weight:800;font-size:16px;line-height:1;color:var(--ground)}
+.chk[aria-checked="true"]{background:var(--ink);border-color:var(--ink)}
+.txt{flex:1;min-width:0}
+.txt b{display:block;color:var(--ink);font-weight:700;font-size:16px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.done .txt b{color:var(--muted);font-weight:400;text-decoration:line-through}
+.txt small{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.txt small em{font-style:normal;color:var(--ink);text-decoration:underline}
+.txt small i{font-style:normal;color:var(--ink);border:1px solid var(--hairline);padding:0 6px;margin-left:6px}
+.none{margin:0;padding:14px 0 4px;color:var(--muted);font-size:15px}
+.sub{margin:18px 0 0}
+.sub .label{display:block;padding-bottom:6px;border-bottom:1px solid var(--hairline)}
+.sent li{padding:10px 0}
+.sent b{font-weight:400;color:var(--body);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="label"><b>KHBS</b>직원용</div>
+  <img src="logo.png" alt="KHBS" width="104" height="30">
+</header>
+<div class="hero">
+  <div class="label">컨펌 요청 · 업무지시</div>
+  <h1>직원 한마디</h1>
+</div>
+
+<section class="sec" id="vWho" hidden>
+  <div class="label"><b>01</b>이름</div>
+  <div>
+    <p class="lead">본인 이름을 눌러 주세요. 한 번 고르면 이 폰에서는 다시 묻지 않습니다.</p>
+    <div class="who" id="who"></div>
+    <p id="whoStatus" class="none" role="status">불러오는 중입니다.</p>
+  </div>
+</section>
+
+<div id="vMain" hidden>
+<section class="sec">
+  <div class="label"><b>01</b>이름</div>
+  <div class="me"><strong id="meName"></strong><button type="button" id="change">이름 바꾸기</button></div>
+</section>
+<section class="sec">
+  <label class="label" for="box"><b>02</b>컨펌 요청</label>
+  <div>
+    <div class="composer">
+      <textarea id="box" placeholder="대표님께 컨펌받을 내용을 적어 주세요."></textarea>
+      <div class="bar"><button id="send" type="button" aria-label="대표님께 보내기" title="보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button></div>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="sub" id="sentWrap" hidden>
+      <span class="label">보낸 요청</span>
+      <ul class="list sent" id="sent"></ul>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="label"><b>03</b>업무지시</div>
+  <div>
+    <ul class="list" id="tasks"></ul>
+    <p class="none" id="noTasks">대표님이 내린 업무지시가 아직 없습니다.</p>
+  </div>
+</section>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+var API="https://script.google.com/macros/s/AKfycby_5d5E6_tbJ31fEF2YTWnWcJMmKeUnSY2PEYcwkvKICsAym9F9uU-CpheYXiEnKmmDUQ/exec";
+var $=function(id){return document.getElementById(id)};
+var name="",data={staff:[],tasks:[],mine:[]},busy=false;
+try{name=localStorage.getItem("khbs-staff-name")||""}catch(e){}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function setStatus(t){$("status").textContent=t||""}
+function today(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+function short(at){return String(at||"").slice(5,16).replace("-","/")}
+async function load(){
+  if(window.DEMO){data=window.DEMO;render();return}
+  try{
+    var r=await fetch(API+"?name="+encodeURIComponent(name)+"&t="+Date.now());
+    var j=await r.json();if(!j||!j.ok)throw 0;
+    data=j;if(name&&j.staff.indexOf(name)<0){name="";try{localStorage.removeItem("khbs-staff-name")}catch(e){}}
+    $("whoStatus").hidden=true;render();
+  }catch(e){
+    $("whoStatus").hidden=false;$("whoStatus").textContent="불러오지 못했습니다. 인터넷 연결을 확인하고 화면을 다시 열어 주세요.";
+    if(name)setStatus("새로 불러오지 못했습니다. 보이는 내용이 최신이 아닐 수 있습니다.");
+  }
+}
+async function post(body){
+  if(window.DEMO)return {ok:true};
+  var r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  return r.json();
+}
+function render(){
+  $("vWho").hidden=!!name;$("vMain").hidden=!name;
+  if(!name){
+    var w=$("who");w.textContent="";
+    (data.staff||[]).forEach(function(n){var b=el("button",null,n);b.type="button";b.addEventListener("click",function(){name=n;try{localStorage.setItem("khbs-staff-name",n)}catch(e){}data.tasks=[];data.mine=[];render();load()});w.appendChild(b)});
+    if((data.staff||[]).length)$("whoStatus").hidden=true;
+    return;
+  }
+  $("meName").textContent=name+" 님";
+  var t=$("tasks");t.textContent="";
+  var list=(data.tasks||[]).slice().sort(function(a,b){return (a.done?1:0)-(b.done?1:0)});
+  list.forEach(function(x){
+    var li=el("li",x.done?"done":null);
+    var c=el("button","chk",x.done?"✓":"");c.type="button";c.setAttribute("role","checkbox");c.setAttribute("aria-checked",String(!!x.done));c.setAttribute("aria-label","완료로 표시");
+    c.addEventListener("click",async function(){
+      if(busy)return;busy=true;var to=!x.done;x.done=to;render();
+      try{var j=await post({action:"done",name:name,id:x.id,done:to});if(!j||!j.ok)throw 0}catch(e){x.done=!to;render();setStatus("완료 표시를 저장하지 못했습니다. 다시 눌러 주세요.")}
+      busy=false;
+    });
+    var d=el("div","txt");d.appendChild(el("b",null,x.text));var sm=el("small",null,"받은 날 "+short(x.at).slice(0,5));if(x.done&&x.doneAt)sm.appendChild(document.createTextNode("  ·  완료 "+short(x.doneAt)));else if(/^\d{4}-\d{2}-\d{2}$/.test(x.due||"")){sm.appendChild(document.createTextNode("  ·  "));sm.appendChild(el(x.due<today()?"em":"span",null,(x.due<today()?"기한 지남 ":x.due===today()?"오늘까지 ":"기한 ")+x.due.slice(5).replace("-","/")))}d.appendChild(sm);
+    li.appendChild(c);li.appendChild(d);t.appendChild(li);
+  });
+  $("noTasks").hidden=list.length>0;
+  var s=$("sent");s.textContent="";
+  (data.mine||[]).slice(0,5).forEach(function(x){var li=el("li"),d=el("div","txt");d.appendChild(el("b",null,x.text));var sm=el("small",null,x.at?short(x.at):"방금");sm.appendChild(el("i",null,x.seen?"대표님 확인":"확인 전"));d.appendChild(sm);li.appendChild(d);s.appendChild(li)});
+  $("sentWrap").hidden=!(data.mine||[]).length;
+}
+$("change").addEventListener("click",function(){name="";try{localStorage.removeItem("khbs-staff-name")}catch(e){}render()});
+$("send").addEventListener("click",async function(){
+  var text=$("box").value.trim();if(!text){$("box").focus();return}
+  $("send").disabled=true;setStatus("보내는 중입니다.");
+  try{
+    var j=await post({action:"request",name:name,text:text});if(!j||!j.ok)throw 0;
+    $("box").value="";setStatus("대표님께 보냈습니다.");
+    data.mine=[{at:"",text:text}].concat(data.mine||[]);render();load();
+  }catch(e){setStatus("보내지 못했습니다. 적은 글은 그대로 두었으니 다시 눌러 주세요.")}
+  $("send").disabled=false;
+});
+render();load();
+setInterval(function(){if(!document.hidden&&name)load()},30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+})();
+</script>
+</body>
+</html>
