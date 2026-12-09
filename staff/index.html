@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0A0A0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="직원 한마디">
 <title>KHBS 직원 한마디</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
@@ -34,6 +41,9 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 .sec>.label b{color:var(--ink);margin-right:8px}
 .sec>div:last-child{min-width:0}
 @media (min-width:700px){.sec{grid-template-columns:150px 1fr;gap:24px;padding:22px 0 24px}.hero{padding:40px 0 32px;background-position:right -60px top -40px;background-size:1400px auto}}
+.install{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px solid var(--hairline);font-size:14px}
+.install p{margin:0;color:var(--body)}
+.install button{flex:none;background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:800}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .who button{min-height:72px;font-size:20px;font-weight:800;color:var(--ink);text-align:left;padding:0 16px}
 .who button:hover{border-color:var(--ink)}
@@ -84,6 +94,8 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
   <div class="label">컨펌 요청 · 업무지시</div>
   <h1>직원 한마디</h1>
 </div>
+
+<div class="install" id="install" hidden><p id="installText">이 화면을 폰에 앱으로 설치해 두면 아이콘으로 바로 열 수 있습니다.</p><button type="button" id="installBtn">앱 설치</button></div>
 
 <section class="sec" id="vWho" hidden>
   <div class="label"><b>01</b>이름</div>
@@ -230,6 +242,12 @@ $("send").addEventListener("click",async function(){
   }catch(e){setStatus("보내지 못했습니다. 적은 글은 그대로 두었으니 다시 눌러 주세요.")}
   $("send").disabled=false;
 });
+var deferred=null,standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
+window.addEventListener("beforeinstallprompt",function(ev){ev.preventDefault();deferred=ev;if(!standalone){$("installBtn").hidden=false;$("install").hidden=false}});
+window.addEventListener("appinstalled",function(){$("install").hidden=true;deferred=null});
+$("installBtn").addEventListener("click",async function(){if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("install").hidden=true});
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$("installText").textContent="아이폰은 사파리 아래쪽 공유 버튼을 누른 뒤 「홈 화면에 추가」를 누르면 앱처럼 설치됩니다.";$("installBtn").hidden=true;$("install").hidden=false}
 render();
 if(name&&code)load();
 if(!name)loadNames();

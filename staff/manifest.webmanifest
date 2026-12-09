@@ -1,0 +1,32 @@
+{
+ "name": "KHBS 직원 한마디",
+ "short_name": "직원 한마디",
+ "description": "KHBS 직원용 컨펌 요청과 업무지시",
+ "lang": "ko",
+ "start_url": "/staff/",
+ "scope": "/staff/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A0A0A",
+ "theme_color": "#0A0A0A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
