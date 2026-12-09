@@ -118,6 +118,11 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
   </div>
 </section>
 
+<section class="sec" id="vLoad" hidden>
+  <div class="label"><b>01</b>확인 중</div>
+  <div><p class="lead" role="status" id="loadText"></p><div class="codeRow" id="loadActs" hidden><button type="button" id="loadRetry">다시 시도</button><button type="button" id="loadBack">다른 이름</button></div></div>
+</section>
+
 <section class="sec" id="vCode" hidden>
   <label class="label" for="code"><b>02</b>보안코드</label>
   <div>
@@ -165,9 +170,9 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 "use strict";
 var API="https://script.google.com/macros/s/AKfycby_5d5E6_tbJ31fEF2YTWnWcJMmKeUnSY2PEYcwkvKICsAym9F9uU-CpheYXiEnKmmDUQ/exec";
 var $=function(id){return document.getElementById(id)};
-var name="",code="",staff=[],data={tasks:[],mine:[]},busy=false,authed=false;
+var name="",code="",staff=[],data={tasks:[],mine:[]},busy=false,authed=false,checking=false,loadErr=false;
 try{name=localStorage.getItem("khbs-staff-name")||"";code=localStorage.getItem("khbs-staff-code")||""}catch(e){}
-if(!name||!code){name="";code=""}
+if(!name||!code){name="";code=""}else checking=true;
 function keep(){try{if(name&&code&&authed){localStorage.setItem("khbs-staff-name",name);localStorage.setItem("khbs-staff-code",code)}else{localStorage.removeItem("khbs-staff-name");localStorage.removeItem("khbs-staff-code")}}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function setStatus(t){$("status").textContent=t||""}
@@ -225,7 +230,7 @@ async function post(body){
   return r.json();
 }
 function denied(err){
-  authed=false;code="";keep();data={tasks:[],mine:[]};
+  checking=false;authed=false;code="";keep();data={tasks:[],mine:[]};
   if(err==="unknown_name"){name="";keep()}
   render();
   $("codeStatus").textContent=err==="locked"?"코드를 5번 틀려 10분 동안 잠겼습니다. 잠시 뒤 다시 넣어 주세요.":err==="unknown_name"?"":"보안코드가 맞지 않습니다. 다시 넣어 주세요.";
@@ -241,15 +246,17 @@ async function load(){
     var j=await post({action:"load"});
     if(!j)throw 0;
     if(!j.ok){if(j.error==="bad_code"||j.error==="locked"||j.error==="unknown_name"){denied(j.error);if(j.error==="unknown_name")loadNames();return}throw 0}
-    authed=true;keep();data=j;setStatus("");render();
+    authed=true;checking=false;keep();data=j;setStatus("");render();
   }catch(e){
+    if(!authed&&checking){loadErr=true;render();return}
     if(authed)setStatus("새로 불러오지 못했습니다. 보이는 내용이 최신이 아닐 수 있습니다.");
     else{if(!staff.length)loadNames();render();$("codeStatus").textContent="확인하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."}
   }
 }
 function render(){
-  var view=!name?"who":!authed?"code":"main";
-  $("vWho").hidden=view!=="who";$("vCode").hidden=view!=="code";$("vMain").hidden=view!=="main";
+  var view=!name?"who":authed?"main":checking?"load":"code";
+  $("vWho").hidden=view!=="who";$("vLoad").hidden=view!=="load";$("vCode").hidden=view!=="code";$("vMain").hidden=view!=="main";
+  if(view==="load"){$("loadText").textContent=loadErr?"불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.":name+" 님 화면을 불러오는 중입니다.";$("loadActs").hidden=!loadErr;return}
   if(view==="who"){
     var w=$("who");w.textContent="";
     staff.forEach(function(n){var b=el("button",null,n);b.type="button";b.addEventListener("click",function(){name=n;code="";authed=false;keep();$("codeStatus").textContent="";render();try{$("code").focus()}catch(e){}});w.appendChild(b)});
@@ -288,9 +295,11 @@ function render(){
   });
   $("sentWrap").hidden=!(data.mine||[]).length;
 }
-function leave(){name="";code="";authed=false;pending="";photos={};data={tasks:[],mine:[]};keep();$("code").value="";render();if(!staff.length)loadNames()}
+function leave(){checking=false;loadErr=false;name="";code="";authed=false;pending="";photos={};data={tasks:[],mine:[]};keep();$("code").value="";render();if(!staff.length)loadNames()}
 $("change").addEventListener("click",leave);
 $("codeBack").addEventListener("click",leave);
+$("loadBack").addEventListener("click",leave);
+$("loadRetry").addEventListener("click",function(){loadErr=false;render();load()});
 async function tryCode(){
   var v=$("code").value.trim();if(!v){$("code").focus();return}
   code=v;$("codeOk").disabled=true;$("codeStatus").textContent="확인하는 중입니다.";
