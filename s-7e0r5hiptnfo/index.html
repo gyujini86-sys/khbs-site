@@ -212,7 +212,6 @@ function render(){
     });
     var d=el("div","txt");d.appendChild(el("b",null,x.text));var sm=el("small",null,"받은 날 "+short(x.at).slice(0,5));
     if(x.done&&x.doneAt)sm.appendChild(document.createTextNode("  ·  완료 "+short(x.doneAt)));
-    else if(/^\d{4}-\d{2}-\d{2}$/.test(x.due||"")){sm.appendChild(document.createTextNode("  ·  "));sm.appendChild(el(x.due<today()?"em":"span",null,(x.due<today()?"기한 지남 ":x.due===today()?"오늘까지 ":"기한 ")+x.due.slice(5).replace("-","/")))}
     d.appendChild(sm);li.appendChild(c);li.appendChild(d);t.appendChild(li);
   });
   $("noTasks").hidden=list.length>0;
