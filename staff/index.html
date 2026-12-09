@@ -38,6 +38,12 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 .who button{min-height:72px;font-size:20px;font-weight:800;color:var(--ink);text-align:left;padding:0 16px}
 .who button:hover{border-color:var(--ink)}
 .lead{margin:0 0 12px;font-size:15px;color:var(--body)}
+.lead strong{color:var(--ink);font-weight:800}
+.codeRow{display:flex;gap:6px;flex-wrap:wrap}
+.codeRow input{flex:1;min-width:140px;min-height:48px;background:var(--fill);border:1px solid var(--hairline);padding:0 12px;color:var(--ink);font:inherit;font-size:20px;letter-spacing:.2em;border-radius:0}
+.codeRow input:focus{border-color:var(--ink);outline:0}
+.codeRow button{min-height:48px}
+#codeOk{background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:800;padding:0 20px}
 .me{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .me strong{font-size:22px;font-weight:800;color:var(--ink)}
 .me button{min-height:36px;font-size:13px;color:var(--muted)}
@@ -88,10 +94,23 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
   </div>
 </section>
 
+<section class="sec" id="vCode" hidden>
+  <label class="label" for="code"><b>02</b>보안코드</label>
+  <div>
+    <p class="lead"><strong id="codeName"></strong> 님의 보안코드 6자리를 넣어 주세요. 대표님께 받은 본인 코드입니다. 한 번 맞게 넣으면 이 폰에서는 다시 묻지 않습니다.</p>
+    <div class="codeRow">
+      <input id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="보안코드">
+      <button type="button" id="codeOk">확인</button>
+      <button type="button" id="codeBack">다른 이름</button>
+    </div>
+    <p id="codeStatus" class="none" role="status"></p>
+  </div>
+</section>
+
 <div id="vMain" hidden>
 <section class="sec">
   <div class="label"><b>01</b>이름</div>
-  <div class="me"><strong id="meName"></strong><button type="button" id="change">이름 바꾸기</button></div>
+  <div class="me"><strong id="meName"></strong><button type="button" id="change">나가기</button></div>
 </section>
 <section class="sec">
   <label class="label" for="box"><b>02</b>컨펌 요청</label>
@@ -121,37 +140,52 @@ button{cursor:pointer;background:none;border:1px solid var(--hairline);min-heigh
 "use strict";
 var API="https://script.google.com/macros/s/AKfycby_5d5E6_tbJ31fEF2YTWnWcJMmKeUnSY2PEYcwkvKICsAym9F9uU-CpheYXiEnKmmDUQ/exec";
 var $=function(id){return document.getElementById(id)};
-var name="",data={staff:[],tasks:[],mine:[]},busy=false;
-try{name=localStorage.getItem("khbs-staff-name")||""}catch(e){}
+var name="",code="",staff=[],data={tasks:[],mine:[]},busy=false,authed=false;
+try{name=localStorage.getItem("khbs-staff-name")||"";code=localStorage.getItem("khbs-staff-code")||""}catch(e){}
+function keep(){try{if(name)localStorage.setItem("khbs-staff-name",name);else localStorage.removeItem("khbs-staff-name");if(code)localStorage.setItem("khbs-staff-code",code);else localStorage.removeItem("khbs-staff-code")}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function setStatus(t){$("status").textContent=t||""}
 function today(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function short(at){return String(at||"").slice(5,16).replace("-","/")}
-async function load(){
-  if(window.DEMO){data=window.DEMO;render();return}
-  try{
-    var r=await fetch(API+"?name="+encodeURIComponent(name)+"&t="+Date.now());
-    var j=await r.json();if(!j||!j.ok)throw 0;
-    data=j;if(name&&j.staff.indexOf(name)<0){name="";try{localStorage.removeItem("khbs-staff-name")}catch(e){}}
-    $("whoStatus").hidden=true;render();
-  }catch(e){
-    $("whoStatus").hidden=false;$("whoStatus").textContent="불러오지 못했습니다. 인터넷 연결을 확인하고 화면을 다시 열어 주세요.";
-    if(name)setStatus("새로 불러오지 못했습니다. 보이는 내용이 최신이 아닐 수 있습니다.");
-  }
-}
 async function post(body){
-  if(window.DEMO)return {ok:true};
+  if(window.DEMO)return window.DEMO(body);
+  body.name=name;body.code=code;
   var r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
   return r.json();
 }
+function denied(err){
+  authed=false;code="";keep();data={tasks:[],mine:[]};
+  if(err==="unknown_name"){name="";keep()}
+  render();
+  $("codeStatus").textContent=err==="locked"?"코드를 5번 틀려 10분 동안 잠겼습니다. 잠시 뒤 다시 넣어 주세요.":err==="unknown_name"?"":"보안코드가 맞지 않습니다. 다시 넣어 주세요.";
+}
+async function loadNames(){
+  if(window.DEMO){staff=window.DEMO_STAFF||[];render();return}
+  try{var r=await fetch(API+"?t="+Date.now()),j=await r.json();if(!j||!j.ok)throw 0;staff=j.staff||[];$("whoStatus").hidden=true;render()}
+  catch(e){$("whoStatus").hidden=false;$("whoStatus").textContent="불러오지 못했습니다. 인터넷 연결을 확인하고 화면을 다시 열어 주세요."}
+}
+async function load(){
+  if(!name||!code)return;
+  try{
+    var j=await post({action:"load"});
+    if(!j)throw 0;
+    if(!j.ok){if(j.error==="bad_code"||j.error==="locked"||j.error==="unknown_name"){denied(j.error);if(j.error==="unknown_name")loadNames();return}throw 0}
+    authed=true;data=j;setStatus("");render();
+  }catch(e){
+    if(authed)setStatus("새로 불러오지 못했습니다. 보이는 내용이 최신이 아닐 수 있습니다.");
+    else{render();$("codeStatus").textContent="확인하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."}
+  }
+}
 function render(){
-  $("vWho").hidden=!!name;$("vMain").hidden=!name;
-  if(!name){
+  var view=!name?"who":!authed?"code":"main";
+  $("vWho").hidden=view!=="who";$("vCode").hidden=view!=="code";$("vMain").hidden=view!=="main";
+  if(view==="who"){
     var w=$("who");w.textContent="";
-    (data.staff||[]).forEach(function(n){var b=el("button",null,n);b.type="button";b.addEventListener("click",function(){name=n;try{localStorage.setItem("khbs-staff-name",n)}catch(e){}data.tasks=[];data.mine=[];render();load()});w.appendChild(b)});
-    if((data.staff||[]).length)$("whoStatus").hidden=true;
+    staff.forEach(function(n){var b=el("button",null,n);b.type="button";b.addEventListener("click",function(){name=n;code="";authed=false;keep();$("codeStatus").textContent="";render();try{$("code").focus()}catch(e){}});w.appendChild(b)});
+    if(staff.length)$("whoStatus").hidden=true;
     return;
   }
+  if(view==="code"){$("codeName").textContent=name;return}
   $("meName").textContent=name+" 님";
   var t=$("tasks");t.textContent="";
   var list=(data.tasks||[]).slice().sort(function(a,b){return (a.done?1:0)-(b.done?1:0)});
@@ -160,31 +194,47 @@ function render(){
     var c=el("button","chk",x.done?"✓":"");c.type="button";c.setAttribute("role","checkbox");c.setAttribute("aria-checked",String(!!x.done));c.setAttribute("aria-label","완료로 표시");
     c.addEventListener("click",async function(){
       if(busy)return;busy=true;var to=!x.done;x.done=to;render();
-      try{var j=await post({action:"done",name:name,id:x.id,done:to});if(!j||!j.ok)throw 0}catch(e){x.done=!to;render();setStatus("완료 표시를 저장하지 못했습니다. 다시 눌러 주세요.")}
+      try{var j=await post({action:"done",id:x.id,done:to});if(!j||!j.ok){if(j&&(j.error==="bad_code"||j.error==="locked")){busy=false;denied(j.error);return}throw 0}}catch(e){x.done=!to;render();setStatus("완료 표시를 저장하지 못했습니다. 다시 눌러 주세요.")}
       busy=false;
     });
-    var d=el("div","txt");d.appendChild(el("b",null,x.text));var sm=el("small",null,"받은 날 "+short(x.at).slice(0,5));if(x.done&&x.doneAt)sm.appendChild(document.createTextNode("  ·  완료 "+short(x.doneAt)));else if(/^\d{4}-\d{2}-\d{2}$/.test(x.due||"")){sm.appendChild(document.createTextNode("  ·  "));sm.appendChild(el(x.due<today()?"em":"span",null,(x.due<today()?"기한 지남 ":x.due===today()?"오늘까지 ":"기한 ")+x.due.slice(5).replace("-","/")))}d.appendChild(sm);
-    li.appendChild(c);li.appendChild(d);t.appendChild(li);
+    var d=el("div","txt");d.appendChild(el("b",null,x.text));var sm=el("small",null,"받은 날 "+short(x.at).slice(0,5));
+    if(x.done&&x.doneAt)sm.appendChild(document.createTextNode("  ·  완료 "+short(x.doneAt)));
+    else if(/^\d{4}-\d{2}-\d{2}$/.test(x.due||"")){sm.appendChild(document.createTextNode("  ·  "));sm.appendChild(el(x.due<today()?"em":"span",null,(x.due<today()?"기한 지남 ":x.due===today()?"오늘까지 ":"기한 ")+x.due.slice(5).replace("-","/")))}
+    d.appendChild(sm);li.appendChild(c);li.appendChild(d);t.appendChild(li);
   });
   $("noTasks").hidden=list.length>0;
   var s=$("sent");s.textContent="";
   (data.mine||[]).slice(0,5).forEach(function(x){var li=el("li"),d=el("div","txt");d.appendChild(el("b",null,x.text));var sm=el("small",null,x.at?short(x.at):"방금");sm.appendChild(el("i",null,x.seen?"대표님 확인":"확인 전"));d.appendChild(sm);li.appendChild(d);s.appendChild(li)});
   $("sentWrap").hidden=!(data.mine||[]).length;
 }
-$("change").addEventListener("click",function(){name="";try{localStorage.removeItem("khbs-staff-name")}catch(e){}render()});
+function leave(){name="";code="";authed=false;data={tasks:[],mine:[]};keep();$("code").value="";render();if(!staff.length)loadNames()}
+$("change").addEventListener("click",leave);
+$("codeBack").addEventListener("click",leave);
+async function tryCode(){
+  var v=$("code").value.trim();if(!v){$("code").focus();return}
+  code=v;$("codeOk").disabled=true;$("codeStatus").textContent="확인하는 중입니다.";
+  await load();
+  $("codeOk").disabled=false;
+  if(authed){keep();$("code").value="";$("codeStatus").textContent=""}
+}
+$("codeOk").addEventListener("click",tryCode);
+$("code").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();tryCode()}});
 $("send").addEventListener("click",async function(){
   var text=$("box").value.trim();if(!text){$("box").focus();return}
   $("send").disabled=true;setStatus("보내는 중입니다.");
   try{
-    var j=await post({action:"request",name:name,text:text});if(!j||!j.ok)throw 0;
+    var j=await post({action:"request",text:text});
+    if(!j||!j.ok){if(j&&(j.error==="bad_code"||j.error==="locked")){$("send").disabled=false;denied(j.error);return}throw 0}
     $("box").value="";setStatus("대표님께 보냈습니다.");
-    data.mine=[{at:"",text:text}].concat(data.mine||[]);render();load();
+    data.mine=[{at:"",text:text,seen:false}].concat(data.mine||[]);render();load();
   }catch(e){setStatus("보내지 못했습니다. 적은 글은 그대로 두었으니 다시 눌러 주세요.")}
   $("send").disabled=false;
 });
-render();load();
-setInterval(function(){if(!document.hidden&&name)load()},30000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+render();
+if(name&&code)load();
+if(!name)loadNames();
+setInterval(function(){if(!document.hidden&&authed)load()},30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&authed)load()});
 })();
 </script>
 </body>
