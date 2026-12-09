@@ -409,3 +409,11 @@ footer .row span:last-child{text-align:right}
 
 .crew li.lead-card .ph{aspect-ratio:4/3}
 .crew li.lead-card .ph img{object-position:50% 12%}
+
+/* 제작 분야 목록 아이콘 */
+.rundown li>div:first-child{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:20px;align-content:start}
+.rundown .ico{grid-row:1/3;align-self:center;width:52px;height:52px;fill:none;stroke:var(--body);stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter;transition:stroke .2s}
+.rundown .ico .a{stroke:var(--accent)}
+.rundown li:hover .ico{stroke:var(--ink)}
+.rundown li>div:first-child .en,.rundown li>div:first-child h3{grid-column:2}
+@media (max-width:620px){.rundown li>div:first-child{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.rundown .ico{width:44px;height:44px}}
