@@ -12,6 +12,8 @@ const WORK=[
 const nb=t=>t.replace(/(\S)·(?=\S)/g,'$1\u2060·\u2060');
 const esc=s=>nb(String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.data.includes('·')&&!n.parentElement.closest('script,style,pre,option'))n.data=nb(n.data)}}
+const EN=document.documentElement.lang==='en';
+const L=EN?{nd:'Not decided',tbd:'To be discussed',head:'[KHBS project brief]',kind:'Service',date:'Preferred dates',days:'Shoot or broadcast days',where:'Location',budget:'Budget range',org:'Company or event',who:'Contact',memo:'Anything else',memoH:'More details:',subj:'[Project brief] ',from:'KHBS website enquiry (EN)',need:'Please add your contact details so we know where to reply.',sending:'Sending…',done:'Your brief has been received. We will reply to the contact you gave within one business day.',sent:'Sent',fail:'Sending is not working right now. Press “Copy text” and email it to khbshelp@gmail.com, and we will read it the same day.',again:'Send again',copied:'Copied. Paste it into an email and send it to us.',nocopy:'Copying is blocked here. Please select the text above and copy it yourself.'}:{nd:'미정',tbd:'상담 후 결정',head:'[KHBS 제작 문의]',kind:'제작 분야',date:'희망 일정',days:'촬영·중계 일수',where:'장소',budget:'예산대',org:'회사·대회명',who:'담당자 연락처',memo:'추가 내용',memoH:'추가 내용:',subj:'[제작 문의] ',from:'KHBS 홈페이지 문의',need:'담당자 연락처를 적어 주세요. 답장을 드릴 곳이 필요합니다.',sending:'보내는 중…',done:'문의가 접수됐습니다. 영업일 하루 안에 적어 주신 연락처로 답을 드립니다.',sent:'보냈습니다',fail:'전송이 잠시 안 됩니다. 「내용 복사」 후 khbshelp@gmail.com으로 보내 주시면 같은 날 확인합니다.',again:'다시 보내기',copied:'복사했습니다. 메일이나 카카오톡에 붙여 넣어 보내 주세요.',nocopy:'복사가 막혀 있어요. 위 내용을 길게 눌러 직접 복사해 주세요.'};
 const body=document.getElementById('logbody');
 if(body){
 const draw=f=>{body.innerHTML=WORK.filter(w=>f==='all'||w[2]===f).map(w=>`<tr><td>${esc(w[0])}</td><td class="t">${esc(w[1])}</td><td class="k">${esc(w[3])}</td><td class="d">${esc(w[4])}</td></tr>`).join('')};
@@ -19,51 +21,51 @@ draw('all');
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
 }
 if(document.getElementById('q')){
-const KINDS=['대회 라이브 중계','중계 시스템 구축','포커 예능','브랜드·홍보 영상','모션그래픽·쇼츠','스튜디오 대관'];
+const KINDS=EN?['Tournament live broadcast','Broadcast system build','Poker entertainment','Brand & promo film','Motion graphics & shorts','Studio rental']:['대회 라이브 중계','중계 시스템 구축','포커 예능','브랜드·홍보 영상','모션그래픽·쇼츠','스튜디오 대관'];
 document.getElementById('kinds').innerHTML=KINDS.map((k,i)=>`<label><input type="checkbox" name="kind" value="${esc(k).replace(/\u2060/g,'')}" ${i===0?'checked':''}><span>${esc(k)}</span></label>`).join('');
 const form=document.getElementById('q'),out=document.getElementById('out'),mail=document.getElementById('mail'),ok=document.getElementById('ok');
 const val=id=>document.getElementById(id).value.trim();
 const build=()=>{
  const kinds=[...form.querySelectorAll('input[name=kind]:checked')].map(i=>i.value);
  const lines=[
-  '[KHBS 제작 문의]',
-  '제작 분야: '+(kinds.join(', ')||'미정'),
-  '희망 일정: '+(val('date')||'미정'),
-  '촬영·중계 일수: '+(val('days')||'미정'),
-  '장소: '+(val('where')||'미정'),
-  '예산대: '+(val('budget')||'상담 후 결정'),
-  '회사·대회명: '+(val('org')||'-'),
-  '담당자 연락처: '+(val('who')||'-')
+  L.head,
+  L.kind+': '+(kinds.join(', ')||L.nd),
+  L.date+': '+(val('date')||L.nd),
+  L.days+': '+(val('days')||L.nd),
+  L.where+': '+(val('where')||L.nd),
+  L.budget+': '+(val('budget')||L.tbd),
+  L.org+': '+(val('org')||'-'),
+  L.who+': '+(val('who')||'-')
  ];
- if(val('memo'))lines.push('','추가 내용:',val('memo'));
+ if(val('memo'))lines.push('',L.memoH,val('memo'));
  const t=lines.join('\n');
  out.textContent=t;
- mail.href='mailto:khbshelp@gmail.com?subject='+encodeURIComponent('[제작 문의] '+(val('org')||kinds[0]||'KHBS'))+'&body='+encodeURIComponent(t);
+ mail.href='mailto:khbshelp@gmail.com?subject='+encodeURIComponent(L.subj+(val('org')||kinds[0]||'KHBS'))+'&body='+encodeURIComponent(t);
  return t;
 };
 form.addEventListener('input',build);form.addEventListener('change',build);form.addEventListener('submit',e=>e.preventDefault());build();
 const send=document.getElementById('send');
 send.addEventListener('click',async()=>{
  const who=document.getElementById('who');
- if(!who.value.trim()){ok.textContent='담당자 연락처를 적어 주세요. 답장을 드릴 곳이 필요합니다.';who.focus();return}
+ if(!who.value.trim()){ok.textContent=L.need;who.focus();return}
  if(document.getElementById('honey').value)return;
  const kinds=[...form.querySelectorAll('input[name=kind]:checked')].map(i=>i.value);
  const t=build();
- send.disabled=true;send.textContent='보내는 중…';ok.textContent='';
+ send.disabled=true;send.textContent=L.sending;ok.textContent='';
  try{
   const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),20000);
   const r=await fetch('https://api.web3forms.com/submit',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
-   access_key:'1b689cd7-afe7-4763-90d9-e3fb9fd07f9b',subject:'[제작 문의] '+(val('org')||kinds[0]||'KHBS 홈페이지'),from_name:'KHBS 홈페이지 문의',botcheck:(document.getElementById('honey')||{}).value||'',
-   '제작 분야':kinds.join(', ')||'미정','희망 일정':val('date')||'미정','촬영·중계 일수':val('days')||'미정','장소':val('where')||'미정','예산대':val('budget')||'상담 후 결정','회사·대회명':val('org')||'-','담당자 연락처':val('who'),'추가 내용':val('memo')||'-'})});
+   access_key:'1b689cd7-afe7-4763-90d9-e3fb9fd07f9b',subject:L.subj+(val('org')||kinds[0]||'KHBS'),from_name:L.from,botcheck:(document.getElementById('honey')||{}).value||'',
+   [L.kind]:kinds.join(', ')||L.nd,[L.date]:val('date')||L.nd,[L.days]:val('days')||L.nd,[L.where]:val('where')||L.nd,[L.budget]:val('budget')||L.tbd,[L.org]:val('org')||'-',[L.who]:val('who'),[L.memo]:val('memo')||'-'})});
   clearTimeout(tm);
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
-  ok.textContent='문의가 접수됐습니다. 영업일 하루 안에 적어 주신 연락처로 답을 드립니다.';send.textContent='보냈습니다';
+  ok.textContent=L.done;send.textContent=L.sent;
  }catch(e){
-  ok.textContent='전송이 잠시 안 됩니다. 「내용 복사」 후 khbshelp@gmail.com으로 보내 주시면 같은 날 확인합니다.';send.disabled=false;send.textContent='다시 보내기';
+  ok.textContent=L.fail;send.disabled=false;send.textContent=L.again;
  }
 });
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(build());ok.textContent='복사했습니다. 메일이나 카카오톡에 붙여 넣어 보내 주세요.'}catch(e){ok.textContent='복사가 막혀 있어요. 위 내용을 길게 눌러 직접 복사해 주세요.'}});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(build());ok.textContent=L.copied}catch(e){ok.textContent=L.nocopy}});
 
 }
 const v=document.getElementById('reel'),snd=document.getElementById('snd');
@@ -92,4 +94,4 @@ const KAKAO_URL='https://open.kakao.com/o/sZAzVSZi';
 document.querySelectorAll('.crew li').forEach(function(li){li.addEventListener('click',function(){var on=li.classList.contains('on');document.querySelectorAll('.crew li.on').forEach(function(x){x.classList.remove('on')});if(!on)li.classList.add('on')})});
 
 /* 자료실 쇼릴: 누를 때만 영상을 불러온다 */
-{const rp=document.getElementById('reelplay');if(rp)rp.addEventListener('click',()=>{const v=document.createElement('video');v.src=rp.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.loop=true;v.setAttribute('aria-label','KHBS 3D 쇼릴');rp.replaceWith(v);const p=v.play();if(p&&p.catch)p.catch(()=>{})})}
+{const rp=document.getElementById('reelplay');if(rp)rp.addEventListener('click',()=>{const v=document.createElement('video');v.src=rp.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.loop=true;v.setAttribute('aria-label',document.documentElement.lang==='en'?'KHBS 3D showreel':'KHBS 3D 쇼릴');rp.replaceWith(v);const p=v.play();if(p&&p.catch)p.catch(()=>{})})}
