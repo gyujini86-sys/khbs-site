@@ -100,7 +100,7 @@ T={
 'PDF 다운로드 (33쪽 · 1.1MB)':'Download PDF (33 pages · 1.1MB)','PDF 바로 보기':'View PDF','KHBS 브랜드 가이드 표지':'KHBS brand guidelines cover',
 '<h3>목차</h3>':'<h3>Contents</h3>','<h3>로고</h3>':'<h3>Logo</h3>','<h3>로고 로크업</h3>':'<h3>Logo Lockup</h3>','<h3>컬러</h3>':'<h3>Colour</h3>','<h3>서체</h3>':'<h3>Typefaces</h3>','<h3>그래픽 요소</h3>':'<h3>Graphic Elements</h3>',
 '로고 원본 파일이 필요하시면 <a href="/contact/">제작 문의</a>나 khbshelp@gmail.com으로 요청해 주세요':'Need the original logo files? Ask through <a href="/contact/">Contact</a> or khbshelp@gmail.com',
-'KHBS_Company_Profile_2026_KR.pdf':'KHBS_Company_Profile_2026_EN.pdf','회사소개서 PDF 내려받기 (8쪽 · 3.8MB)':'Company profile PDF (8 pages · 3.4MB)','rel="noopener">바로 보기</a></div>':'rel="noopener">View</a></div>',
+'KHBS_Company_Profile_2026_KR.pdf':'KHBS_Company_Profile_2026_EN.pdf','회사소개서 PDF 내려받기 (8쪽 · 3.5MB)':'Company profile PDF (8 pages · 3.4MB)','rel="noopener">바로 보기</a></div>':'rel="noopener">View</a></div>',
 # contact
 '어떤 영상이 필요하세요?':'What do you need filmed?','골라 주시면 문의서가 옆에서 바로 만들어집니다. 연락처만 적고 「문의 보내기」를 누르면 KHBS로 바로 전달됩니다. 영업일 하루 안에 답을 드립니다':'Pick what applies and the brief builds itself alongside. Add your contact details, press “Send brief”, and it goes straight to KHBS. We reply within one business day',
 '<p class="lab kr">가벼운 문의</p>':'<p class="lab kr">Quick question</p>','카톡으로 바로 물어보세요':'Just email us','그 날짜에 되는지, 대략 얼마쯤인지 같은 간단한 질문은 문의서 없이 카톡으로 보내 주세요':'For simple questions, such as whether a date is open or a rough price range, skip the brief and write to us',
