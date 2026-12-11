@@ -112,7 +112,7 @@ T={
 '>회사·대회명<':'>Company or event<','담당자 연락처 <span style="color:var(--accent)">(필수)</span>':'Your contact <span style="color:var(--accent)">(required)</span>','이름, 전화 또는 메일':'Name and email or phone','답장받을 전화번호나 메일을 적어 주세요':'Tell us where to reply',
 '>더 알려 주실 내용<':'>Anything else<','대회 규모, 테이블 수, 송출 채널, 참고 영상 링크 등':'Event size, number of tables, streaming channels, reference links and so on',
 '<p class="lab kr">제작 문의서</p>':'<p class="lab kr">Project brief</p>',
-'<b>개인정보 수집 안내</b>문의에 답하려고 회사·대회명과 연락처를 받습니다. 답변을 마친 뒤 1년간 보관하고 지웁니다. 「문의 보내기」를 누르면 이에 동의한 것으로 봅니다':'<b>Privacy notice</b>We collect your company or event name and contact details in order to reply. We keep them for one year after replying, then delete them. Pressing “Send brief” means you agree to this',
+'<b>개인정보 수집 안내</b>문의에 답하려고 회사·대회명과 연락처를 받습니다. 답변을 마친 뒤 1년간 보관하고 지웁니다. 「문의 보내기」를 누르면 이에 동의한 것으로 봅니다. 홈페이지는 방문 통계를 내려고 구글 애널리틱스로 방문 페이지와 접속 환경을 익명으로 집계합니다':'<b>Privacy notice</b>We collect your company or event name and contact details in order to reply. We keep them for one year after replying, then delete them. Pressing “Send brief” means you agree to this. This site uses Google Analytics to count visits anonymously, by page viewed and device type',
 'id="send" type="button">문의 보내기<':'id="send" type="button">Send brief<','id="copy" type="button">내용 복사<':'id="copy" type="button">Copy text<',
 '메일 앱으로 쓰시려면 <a id="mail" href="mailto:khbshelp@gmail.com">여기를 누르세요</a>.':'Prefer your own mail app? <a id="mail" href="mailto:khbshelp@gmail.com">Open it here</a>',
 'khbshelp@gmail.com<br>인천 부평구 원적로 425-1 2층 KHBS 스튜디오':'khbshelp@gmail.com<br>KHBS Studio, 2F, 425-1 Wonjeok-ro, Bupyeong-gu, Incheon, Korea',
