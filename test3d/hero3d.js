@@ -480,4 +480,4 @@ async function main() {
   requestAnimationFrame(frame);
 }
 
-main().catch(err => { console.warn('hero3d: 3D를 띄우지 못해 기존 그림을 그대로 둡니다.', err); });
+main().catch(err => { hero.classList.add('no3d'); console.warn('hero3d: 3D를 띄우지 못해 기존 그림을 보여 줍니다.', err); });
